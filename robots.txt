@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /ai-tools-suite/$
+Allow: /ai-tools-suite/index.html
+Allow: /ai-tools-suite/voltcraft/
+Allow: /ai-tools-suite/stackyield/
+Allow: /ai-tools-suite/adspark/
+Disallow: /ai-tools-suite/ghatscore/
+
+Sitemap: https://gkvvirus.github.io/ai-tools-suite/sitemap.xml
