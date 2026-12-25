@@ -50,6 +50,12 @@ svg.chart{width:100%;height:auto;display:block}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
 .pill{font-size:12px;color:var(--muted)}
 .row-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.row-item .n{font-weight:700;min-width:22px;color:var(--muted)}
+.nav a.pro{margin-left:4px;background:#0f6e6b;color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:14px;font-weight:700;white-space:nowrap}
+.nav a.pro:hover{background:#12827e;color:#fff}
+.prokit{border-color:#b7d4d2}
+.prokit ul{margin:8px 0 14px;padding-left:20px}
+.prokit li{margin:6px 0}
+.prokit .btn.primary{display:inline-block;text-decoration:none}
 </style>
 </head>
 <body>
@@ -58,6 +64,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
 <a class="lnk active" href="../voltcraft/">VoltCraft Lab</a>
 <a class="lnk" href="../adspark/">AdSpark Studio</a>
 <a class="lnk" href="../ghatscore/">GhatScore</a>
+<a class="pro" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get Pro Kit — $19</a>
 </nav>
 <main>
 <h1>VoltCraft Lab</h1>
@@ -165,6 +172,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
   <div class="actions"><button class="btn primary" id="copySummary">Export / Copy Design Summary</button><span id="copiedMsg" class="pill"></span></div>
   <pre id="summary"></pre>
 </div>
+<section class="card prokit" id="pro-kit">
+  <p><span class="badge ok">Offline design kit · $19</span></p>
+  <h2>VoltCraft Pro — Offline Excel &amp; Python Design Kit ($19)</h2>
+  <p class="caption">The free calculators above stay free. The Pro Kit is the offline workbook, script and equation guide for the same first-order models.</p>
+  <ul>
+    <li>4-sheet Excel workbook (<code>Inverter_Loss_Thermal</code>, <code>DCLink_Capacitor</code>, <code>EV_Drive_Range</code>, <code>Design_Checklist</code>) — 272 verified live formulas and 3 sweep charts.</li>
+    <li>Zero-dependency Python 3 CLI (<code>voltcraft_calc.py</code>) with presets and Markdown report export.</li>
+    <li>3-page Physics &amp; Equation Reference PDF guide.</li>
+    <li>Instant ZIP download via Gumroad.</li>
+  </ul>
+  <p><a class="btn primary" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get Pro Kit — $19</a></p>
+</section>
 <div class="callout"><strong>Scope.</strong> First-order textbook estimates for early sizing. Confirm device data, thermal limits and measurements before a design is released.</div>
 </main>
 <footer>VoltCraft Lab · part of the <a href="../index.html">AI Tools Suite</a></footer>
