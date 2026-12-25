@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdSpark Studio — Small-Business Ad, Reel &amp; Listing Generator</title>
+<meta name="description" content="Turn a few business details into a 30-second reel script, Meta and Google ad copy, a WhatsApp listing and hashtags, instantly in your browser.">
+<style>:root{--bg:#f5f7fa;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#e1e7ee;--accent:#0f6e6b;--accent-ink:#fff;--ok:#1b7f4b;--warn:#a86400;--bad:#b3261e;--c0:#0f6e6b;--c1:#c45c26;--c2:#3b5bdb;--c3:#8a4fbf;--c4:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}
+.nav{position:sticky;top:0;z-index:10;background:#0f1c2b;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 18px}
+.nav .brand{font-weight:700;color:#fff;text-decoration:none;margin-right:auto}
+.nav a.lnk{color:#cfd8e3;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:14px}
+.nav a.lnk:hover,.nav a.lnk.active{background:#1f3247;color:#fff}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.caption{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label.f{display:block;font-size:13px;color:var(--muted)}
+label.f .row{display:flex;gap:8px;align-items:center;margin-top:4px}
+input[type=number],input[type=text],input[type=search],select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #c9d3dd;border-radius:8px;padding:7px 9px;width:100%}
+input[type=number]{flex:1 1 80px;min-width:70px}
+input[type=range]{flex:2 1 100px;min-width:80px;accent-color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#eef2f6;border-radius:10px;padding:4px;margin:0 8px 10px 0}
+.seg button,.btn{font:inherit;font-size:14px;border:1px solid transparent;border-radius:8px;padding:6px 12px;cursor:pointer;background:transparent;color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.btn{border-color:#c9d3dd;background:#fff}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.badge.ok{background:#e3f5ea;color:var(--ok)}.badge.warn{background:#fff3dc;color:var(--warn)}.badge.bad{background:#fbe5e3;color:var(--bad)}.badge.neutral{background:#eef2f6;color:var(--muted)}
+pre{background:#f3f6f9;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px;max-height:460px;overflow:auto;margin:0}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600}
+.callout{border-left:4px solid var(--accent);background:#eef6f5;padding:10px 14px;border-radius:8px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:#fff8ea}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6f9;border-radius:6px;padding:6px 10px;margin:6px 0;overflow-x:auto;font-size:13px}
+.metrics{display:flex;gap:18px;flex-wrap:wrap}.metric .v{font-size:24px;font-weight:700}.metric .l{font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:6px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg.chart{width:100%;height:auto;display:block}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hub .card{display:flex;flex-direction:column;margin:0}.hub .card p{flex:1}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.pill{font-size:12px;color:var(--muted)}
+.row-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.row-item .n{font-weight:700;min-width:22px;color:var(--muted)}
+
+.hl{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html">AI Tools Suite</a>
+<a class="lnk" href="../index.html">Home</a>
+<a class="lnk" href="../voltcraft/">VoltCraft Lab</a>
+<a class="lnk active" href="../adspark/">AdSpark Studio</a>
+<a class="lnk" href="../ghatscore/">GhatScore</a>
+</nav>
+<main>
+<h1>AdSpark Studio</h1>
+<p class="lead">Small-Business Ad, Reel &amp; Listing Generator — a v1 prototype that turns a few business details into a ready-to-paste reel script, ad copy, WhatsApp listing and hashtag pack, generated instantly in your browser.</p>
+
+<div class="card">
+  <h2>Start from a sample</h2>
+  <div class="actions" id="presets"></div>
+  <p class="caption">Prototype: copy is assembled locally from templates, with no AI model or API key. Nothing you type is saved or sent.</p>
+</div>
+
+<div class="card">
+  <h2>Business details</h2>
+  <div class="grid">
+    <label class="f">Business category<select id="category"></select></label>
+    <label class="f">Business or product name<input type="text" id="name" placeholder="e.g. Bean &amp; Bloom Cafe"></label>
+    <label class="f">Offer or price<input type="text" id="offer" placeholder="e.g. Weekend brunch at ₹349"></label>
+    <label class="f">Location or city<input type="text" id="location" placeholder="e.g. Kozhikode"></label>
+    <label class="f">Target buyer<input type="text" id="buyer" placeholder="e.g. young professionals"></label>
+    <label class="f">Key selling points (comma-separated)<input type="text" id="points" placeholder="e.g. fresh bakes, garden seating"></label>
+  </div>
+  <div style="margin-top:14px">
+    <div class="seg" id="tones"></div>
+    <div class="seg" id="markets"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <h2>Campaign pack</h2>
+    <div class="actions"><button class="btn" id="shuffle">Shuffle Hooks</button><button class="btn primary" id="copyFull">Copy Full Pack</button></div>
+  </div>
+  <p class="caption" id="hookLine"></p>
+  <div class="grid2">
+    <div><h3>30-second reel / Shorts script</h3><div class="actions"><button class="btn" data-copy="reel">Copy</button></div><pre id="reel"></pre></div>
+    <div><h3>Meta &amp; Google ad copy</h3><div class="actions"><button class="btn" data-copy="ads">Copy</button></div><div id="headlines"></div><p class="caption" id="cta" style="margin-top:8px"></p><pre id="ads"></pre></div>
+    <div><h3>WhatsApp broadcast &amp; marketplace listing</h3><div class="actions"><button class="btn" data-copy="wa">Copy</button></div><pre id="wa"></pre></div>
+    <div><h3>Hashtags &amp; posting windows</h3><div class="actions"><button class="btn" data-copy="tags">Copy</button></div><pre id="tags"></pre></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Business math</h2>
+  <p class="caption">Prototype example numbers only, not a forecast or a quote.</p>
+  <div class="grid2">
+    <div>
+      <h3>Solo-founder revenue</h3>
+      <label class="f"><span style="display:flex;justify-content:space-between"><span>Paying subscribers</span><span id="subsV"></span></span><input type="range" id="subs" min="0" max="5000" step="10" value="150" style="width:100%"></label>
+      <label class="f" style="display:block;margin-top:12px"><span style="display:flex;justify-content:space-between"><span>Monthly price per subscriber</span><span id="priceV"></span></span><input type="range" id="price" min="0" max="2999" step="50" value="499" style="width:100%"></label>
+      <div class="metrics" style="margin-top:12px">
+        <div class="metric"><div class="v" id="mrr"></div><div class="l">Monthly recurring revenue (example)</div></div>
+        <div class="metric"><div class="v" id="arr"></div><div class="l">Annual recurring revenue (example)</div></div>
+      </div>
+    </div>
+    <div>
+      <h3>Small-business agency savings</h3>
+      <label class="f"><span style="display:flex;justify-content:space-between"><span>Example agency fee per month</span><span id="agencyV"></span></span><input type="range" id="agency" min="0" max="100000" step="1000" value="15000" style="width:100%"></label>
+      <div class="metrics" style="margin-top:12px">
+        <div class="metric"><div class="v" id="saving"></div><div class="l">Example monthly saving</div><div class="pill" id="savingPct"></div></div>
+        <div class="metric"><div class="v" id="savingY"></div><div class="l">Example yearly saving</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout">Revenue equals subscribers times price. Savings compare one example agency fee with one subscription price; real agency fees vary widely. All figures here are illustrative example inputs.</div>
+</div>
+</main>
+<footer>AdSpark Studio · part of the <a href="../index.html">AI Tools Suite</a></footer>
+<script>
+
+(function () {
+"use strict";
+var CATEGORIES = ["Real Estate", "Food & Beverage", "E-Commerce", "Local Service"];
+var TONES = ["Punchy", "Luxury", "Warm & Friendly", "Urgent"];
+var MARKETS = ["India", "Global"];
+var PRESETS = [
+  { label: "Hillside Land / Villa Listing", fields: { category: "Real Estate", name: "Greenridge Hillside Villa Plot", offer: "₹10 lakh for 15 cents", location: "Koodaranji, Kozhikode", buyer: "families planning a weekend home", points: "valley and hill views, gentle ridge with road access, clear title, 20 km from Areekode", tone: "Luxury", market: "India" } },
+  { label: "Artisan Cafe Weekend Offer", fields: { category: "Food & Beverage", name: "Bean & Bloom Cafe", offer: "Weekend brunch combo at ₹349", location: "Kozhikode", buyer: "students and young professionals", points: "single-origin filter coffee, fresh sourdough bakes, garden seating, live acoustic evenings", tone: "Warm & Friendly", market: "India" } },
+  { label: "D2C Skincare / Gadget Launch", fields: { category: "E-Commerce", name: "LumaGlow Vitamin C Serum", offer: "Launch price $24, free shipping", location: "United States", buyer: "skincare lovers aged 20 to 35", points: "brightens in 4 weeks, fragrance-free, dermatologist tested, recyclable glass bottle", tone: "Punchy", market: "Global" } },
+  { label: "Local Gym / Salon Promo", fields: { category: "Local Service", name: "IronPeak Fitness Studio", offer: "First month at ₹999", location: "Trivandrum", buyer: "busy office workers", points: "certified personal trainers, 5 AM to 11 PM hours, free trial session, group classes included", tone: "Urgent", market: "India" } }
+];
+var CAT = {
+  "Real Estate": { noun: "property", ctaButton: "Learn More", ctaLine: "Book a site visit this week", inquiry: "Reply SITE VISIT and we will share the location pin, photos and documents.", visual: "Slow drone rise over the land, then a pan across the view",
+    tagsIndia: ["#RealEstate", "#PropertyForSale", "#KeralaRealEstate", "#PlotsForSale", "#VillaPlots", "#LandInvestment"],
+    tagsGlobal: ["#RealEstate", "#HomesForSale", "#PropertyListing", "#DreamHome", "#LandForSale", "#HouseHunting"],
+    windowsIndia: [["Saturday & Sunday", "10:00 AM – 12:30 PM IST"], ["Weekday evenings", "7:00 PM – 9:00 PM IST"]],
+    windowsGlobal: [["Saturday & Sunday", "10:00 AM – 1:00 PM local time"], ["Weekday evenings", "6:00 PM – 8:30 PM local time"]] },
+  "Food & Beverage": { noun: "cafe", ctaButton: "Order Now", ctaLine: "Drop by this weekend or order ahead", inquiry: "Reply MENU to get today's specials and reserve a table.", visual: "Close-up pour and steam, then a quick cut to the table spread",
+    tagsIndia: ["#Cafe", "#CoffeeLovers", "#WeekendBrunch", "#Foodie", "#CafeHopping", "#KeralaFood"],
+    tagsGlobal: ["#Cafe", "#CoffeeLovers", "#Brunch", "#Foodie", "#LocalEats", "#WeekendVibes"],
+    windowsIndia: [["Friday to Sunday", "4:00 PM – 7:00 PM IST"], ["Weekday mornings", "8:00 AM – 10:00 AM IST"]],
+    windowsGlobal: [["Friday to Sunday", "11:00 AM – 2:00 PM local time"], ["Weekday afternoons", "3:00 PM – 5:00 PM local time"]] },
+  "E-Commerce": { noun: "product", ctaButton: "Shop Now", ctaLine: "Tap the link and grab the launch offer", inquiry: "Reply ORDER with your city and we will send the product link and delivery estimate.", visual: "Product reveal on a clean surface, then a hand using it in natural light",
+    tagsIndia: ["#OnlineShopping", "#NewLaunch", "#ShopOnline", "#MadeForYou", "#D2CBrand", "#DealAlert"],
+    tagsGlobal: ["#NewLaunch", "#ShopSmall", "#OnlineShopping", "#MustHave", "#ProductLaunch", "#SelfCare"],
+    windowsIndia: [["Daily", "8:00 PM – 10:30 PM IST"], ["Sunday", "11:00 AM – 1:00 PM IST"]],
+    windowsGlobal: [["Daily", "7:00 PM – 10:00 PM local time"], ["Sunday", "10:00 AM – 12:00 PM local time"]] },
+  "Local Service": { noun: "studio", ctaButton: "Book Now", ctaLine: "Book your slot today", inquiry: "Reply BOOK and we will confirm your slot and share the address.", visual: "Energetic wide shot of the space, then a member mid-session smiling at camera",
+    tagsIndia: ["#LocalBusiness", "#FitnessStudio", "#SalonOffers", "#BookNow", "#Wellness", "#SelfCare"],
+    tagsGlobal: ["#LocalBusiness", "#FitnessStudio", "#SalonLife", "#BookNow", "#SupportLocal", "#SelfCare"],
+    windowsIndia: [["Weekday mornings", "6:00 AM – 8:00 AM IST"], ["Weekday evenings", "6:30 PM – 8:30 PM IST"]],
+    windowsGlobal: [["Weekday mornings", "6:00 AM – 8:00 AM local time"], ["Weekday evenings", "5:30 PM – 8:00 PM local time"]] }
+};
+var TONE = {
+  Punchy: { hooks: ["Stop scrolling. {name} just dropped.", "{offer}. No catch.", "This is your sign to check out {name}."], opener: "Here is the deal:", closer: "Simple as that." },
+  Luxury: { hooks: ["Some things are worth the wait. Meet {name}.", "Quietly exceptional: {name}, {location}.", "For those who notice the details."], opener: "A considered choice:", closer: "Crafted for those who expect more." },
+  "Warm & Friendly": { hooks: ["Hey {location}! Have you seen {name}?", "Good news for {buyer}.", "Come say hi to {name} this week."], opener: "We think you will love this:", closer: "See you soon!" },
+  Urgent: { hooks: ["Last call: {offer}.", "Don't miss this at {name}.", "Only for a short time: {name}."], opener: "Limited-time offer:", closer: "Slots and stock are limited, so act soon." }
+};
+function clean(s, fallback) { var t = (s || "").replace(/\s+/g, " ").trim(); return t.length ? t : fallback; }
+function fill(tpl, f) { return tpl.split("{name}").join(f.name).split("{offer}").join(f.offer).split("{location}").join(f.location).split("{buyer}").join(f.buyer); }
+function cap(s) { return s.length ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function splitPoints(raw) {
+  var pts = (raw || "").split(/[,\n]/).map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 0; });
+  return pts.length ? pts : ["great value", "trusted local quality", "easy to reach"];
+}
+function fitHeadline(options) {
+  for (var i = 0; i < options.length; i++) { var t = options[i].replace(/\s+/g, " ").trim(); if (t.length > 0 && t.length <= 30) return t; }
+  var t2 = options[options.length - 1].replace(/\s+/g, " ").trim();
+  var cut = t2.slice(0, 30), sp = cut.lastIndexOf(" ");
+  return (sp > 10 ? cut.slice(0, sp) : cut).trim();
+}
+function hashTag(s) {
+  var words = s.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).filter(function (w) { return w.length > 0; });
+  if (!words.length) return "";
+  return "#" + words.map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join("");
+}
+function build(raw, variant) {
+  var cat = CAT[raw.category] ? raw.category : "Local Service";
+  var c = CAT[cat];
+  var tone = TONE[raw.tone] ? raw.tone : "Punchy";
+  var t = TONE[tone];
+  var f = { name: clean(raw.name, "Your Business"), offer: clean(raw.offer, "a special offer"), location: clean(raw.location, "your city"), buyer: clean(raw.buyer, "local customers") };
+  var pts = splitPoints(raw.points);
+  var v = Math.abs(variant) % 3;
+  var hook = fill(t.hooks[v], f);
+  var altHook = fill(t.hooks[(v + 1) % 3], f);
+  function p(i) { return cap(pts[i % pts.length]); }
+  var rotated = pts.map(function (_, i) { return pts[(i + v) % pts.length]; });
+  var reel = [
+    "0–3s · HOOK", "Visual: " + c.visual + ".", "On-screen text: " + hook, 'Voiceover: "' + hook + '"', "",
+    "3–9s · BEAT 1", "Visual: Show " + f.name + " up close.", 'Voiceover: "' + p(0) + '."', "",
+    "9–15s · BEAT 2", "Visual: Quick cuts highlighting the details.", 'Voiceover: "' + cap(rotated[1 % rotated.length]) + ", and " + rotated[2 % rotated.length] + '."', "",
+    "15–22s · BEAT 3", "Visual: Wide establishing shot of " + f.name + ", " + f.location + ".", 'Voiceover: "' + t.opener + " " + f.offer + ". Made for " + f.buyer + '."', "",
+    "22–30s · CTA", "Visual: Logo or name card with the offer and location.", "On-screen text: " + f.offer + " · " + f.location, 'Voiceover: "' + c.ctaLine + ". " + t.closer + '"'
+  ].join("\n");
+  var shortOffer = f.offer.length <= 30 ? f.offer : "";
+  var headlines = [
+    fitHeadline([f.name, f.name.split(" ").slice(0, 3).join(" "), c.noun + " in " + f.location, "Discover " + cap(c.noun)]),
+    fitHeadline([shortOffer, f.offer.split(",")[0], "Special Offer Today", "See Today's Offer"].filter(function (x) { return x.length > 0; })),
+    fitHeadline([c.ctaLine, c.ctaButton + " at " + f.name, c.ctaButton + ": " + f.location.split(",")[0], c.ctaButton])
+  ];
+  if (v === 1) { var tmp = headlines[0]; headlines[0] = headlines[2]; headlines[2] = tmp; }
+  if (v === 2) { headlines.push(headlines.shift()); }
+  var bodies = [
+    t.opener + " " + f.name + " (" + f.location + ") brings you " + f.offer + ". " + rotated.map(cap).join(". ") + ". " + c.ctaLine + ".",
+    altHook + " " + cap(pts.join(", ")) + ". Perfect for " + f.buyer + ". " + t.closer + " " + c.ctaLine + "."
+  ];
+  var ads = ["HEADLINES (Google Ads limit: 30 characters)"].concat(headlines.map(function (h, i) { return (i + 1) + ". " + h + "  [" + h.length + "/30]"; }))
+    .concat(["", "PRIMARY TEXT", "A. " + bodies[0], "", "B. " + bodies[1], "", "CTA BUTTON: " + c.ctaButton]).join("\n");
+  var bullet = "•";
+  var whatsapp = ["*" + f.name + "*", "Location: " + f.location, "", t.opener + " *" + f.offer + "*", "", "*Highlights*"]
+    .concat(rotated.map(function (x) { return bullet + " " + cap(x); }))
+    .concat(["", "Ideal for " + f.buyer + ".", "", c.inquiry]).join("\n");
+  var baseTags = raw.market === "India" ? c.tagsIndia : c.tagsGlobal;
+  var city = f.location.split(",")[0];
+  var extra = [hashTag(city), hashTag(f.name.split(" ").filter(function (w) { return /[A-Za-z0-9]/.test(w); }).slice(0, 3).join(" "))].filter(function (x) { return x.length > 1; });
+  var seen = {}, tags = [];
+  extra.concat(baseTags).forEach(function (x) { if (!seen[x]) { seen[x] = 1; tags.push(x); } });
+  var windows = raw.market === "India" ? c.windowsIndia : c.windowsGlobal;
+  var hashtags = ["HASHTAGS", tags.join(" "), "", "SUGGESTED POSTING WINDOWS (" + raw.market + " audience)"]
+    .concat(windows.map(function (w) { return "• " + w[0] + ": " + w[1]; }))
+    .concat(["", "These are general starting windows; check your own account insights and adjust."]).join("\n");
+  return { reel: reel, headlines: headlines, bodies: bodies, ctaButton: c.ctaButton, ads: ads, whatsapp: whatsapp, hashtags: hashtags, hook: hook };
+}
+function money(n, market) {
+  var safe = isFinite(n) ? Math.round(n) : 0;
+  return (market === "India" ? "₹" : "$") + safe.toLocaleString(market === "India" ? "en-IN" : "en-US");
+}
+function fullPack(fields, camp) {
+  return ["ADSPARK STUDIO — CAMPAIGN PACK", clean(fields.name, "Your Business") + " · " + fields.category + " · " + fields.tone + " · " + fields.market, "",
+    "=== 30-SECOND REEL / SHORTS SCRIPT ===", camp.reel, "", "=== META & GOOGLE AD COPY ===", camp.ads, "",
+    "=== WHATSAPP BROADCAST & MARKETPLACE LISTING ===", camp.whatsapp, "", "=== HASHTAGS & POSTING WINDOWS ===", camp.hashtags].join("\n");
+}
+
+// ---------- UI ----------
+var fields = Object.assign({}, PRESETS[0].fields);
+var preset = PRESETS[0].label, variant = 0, camp = null;
+var subs = 150, price = 499, agency = 15000;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function segHtml(list, cur) { return list.map(function (x) { return '<button data-v="' + esc(x) + '"' + (x === cur ? ' class="on"' : "") + ">" + esc(x) + "</button>"; }).join(""); }
+
+function syncInputs() {
+  ["name", "offer", "location", "buyer", "points"].forEach(function (k) { $(k).value = fields[k]; });
+  $("category").value = fields.category;
+  $("presets").innerHTML = PRESETS.map(function (p) { return '<button class="btn' + (preset === p.label ? " on" : "") + '" data-preset="' + esc(p.label) + '">' + esc(p.label) + "</button>"; }).join("");
+  $("tones").innerHTML = segHtml(TONES, fields.tone);
+  $("markets").innerHTML = segHtml(MARKETS, fields.market);
+}
+function render() {
+  camp = build(fields, variant);
+  $("hookLine").textContent = "Current hook: " + camp.hook;
+  $("reel").textContent = camp.reel;
+  $("ads").textContent = camp.ads;
+  $("wa").textContent = camp.whatsapp;
+  $("tags").textContent = camp.hashtags;
+  $("cta").textContent = "Suggested CTA button: " + camp.ctaButton;
+  $("headlines").innerHTML = camp.headlines.map(function (h) {
+    return '<div class="hl"><span>' + esc(h) + '</span><span class="badge ' + (h.length <= 30 ? "ok" : "bad") + '">' + h.length + "/30</span></div>";
+  }).join("");
+  var inr = fields.market === "India";
+  var pMax = inr ? 2999 : 99, aMax = inr ? 100000 : 3000;
+  var priceShown = Math.min(price, pMax), agencyShown = Math.min(agency, aMax);
+  var pe = $("price"); pe.max = pMax; pe.step = inr ? 50 : 1; pe.value = priceShown;
+  var ae = $("agency"); ae.max = aMax; ae.step = inr ? 1000 : 50; ae.value = agencyShown;
+  $("subs").value = subs;
+  var mrr = subs * priceShown, saving = Math.max(0, agencyShown - priceShown);
+  var savingPct = agencyShown > 0 ? Math.round((saving / agencyShown) * 100) : 0;
+  $("subsV").textContent = subs.toLocaleString("en-IN");
+  $("priceV").textContent = money(priceShown, fields.market);
+  $("agencyV").textContent = money(agencyShown, fields.market);
+  $("mrr").textContent = money(mrr, fields.market);
+  $("arr").textContent = money(mrr * 12, fields.market);
+  $("saving").textContent = money(saving, fields.market);
+  $("savingPct").textContent = savingPct + "% vs the example agency fee";
+  $("savingY").textContent = money(saving * 12, fields.market);
+}
+function fallbackCopy(text) {
+  try { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+}
+function copy(btn, text) {
+  var label = btn.getAttribute("data-label") || btn.textContent;
+  btn.setAttribute("data-label", label);
+  function done() { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = label; }, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  else { fallbackCopy(text); done(); }
+}
+function init() {
+  $("category").innerHTML = CATEGORIES.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("");
+  syncInputs(); render();
+  $("presets").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var p = PRESETS.filter(function (x) { return x.label === b.getAttribute("data-preset"); })[0];
+    if (!p) return;
+    fields = Object.assign({}, p.fields); preset = p.label; variant = 0; syncInputs(); render();
+  });
+  ["name", "offer", "location", "buyer", "points"].forEach(function (k) {
+    $(k).addEventListener("input", function (e) { fields[k] = e.target.value; preset = ""; syncInputs(); render(); });
+  });
+  $("category").addEventListener("change", function (e) { fields.category = e.target.value; preset = ""; syncInputs(); render(); });
+  $("tones").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; fields.tone = b.getAttribute("data-v"); preset = ""; syncInputs(); render(); });
+  $("markets").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; fields.market = b.getAttribute("data-v"); preset = ""; syncInputs(); render(); });
+  $("shuffle").addEventListener("click", function () { variant += 1; render(); });
+  $("copyFull").addEventListener("click", function () { copy($("copyFull"), fullPack(fields, camp)); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-copy");
+      copy(b, k === "reel" ? camp.reel : k === "ads" ? camp.ads : k === "wa" ? camp.whatsapp : camp.hashtags);
+    });
+  });
+  $("subs").addEventListener("input", function (e) { var n = Number(e.target.value); subs = isFinite(n) ? n : 0; render(); });
+  $("price").addEventListener("input", function (e) { var n = Number(e.target.value); price = isFinite(n) ? n : 0; render(); });
+  $("agency").addEventListener("input", function (e) { var n = Number(e.target.value); agency = isFinite(n) ? n : 0; render(); });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+if (typeof module !== "undefined" && module.exports) module.exports = { build: build, PRESETS: PRESETS, fullPack: fullPack, fitHeadline: fitHeadline };
+})();
+</script>
+</body>
+</html>

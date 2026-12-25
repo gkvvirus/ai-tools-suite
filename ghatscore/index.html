@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhatScore — Malabar &amp; Wayanad Hill Land &amp; Safety Explorer</title>
+<meta name="description" content="A ranked directory of 13 hill-land pockets around Areekode, comparing indicative price ranges, road distance, terrain and recorded safety notes.">
+<style>:root{--bg:#f5f7fa;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#e1e7ee;--accent:#0f6e6b;--accent-ink:#fff;--ok:#1b7f4b;--warn:#a86400;--bad:#b3261e;--c0:#0f6e6b;--c1:#c45c26;--c2:#3b5bdb;--c3:#8a4fbf;--c4:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}
+.nav{position:sticky;top:0;z-index:10;background:#0f1c2b;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 18px}
+.nav .brand{font-weight:700;color:#fff;text-decoration:none;margin-right:auto}
+.nav a.lnk{color:#cfd8e3;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:14px}
+.nav a.lnk:hover,.nav a.lnk.active{background:#1f3247;color:#fff}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.caption{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label.f{display:block;font-size:13px;color:var(--muted)}
+label.f .row{display:flex;gap:8px;align-items:center;margin-top:4px}
+input[type=number],input[type=text],input[type=search],select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #c9d3dd;border-radius:8px;padding:7px 9px;width:100%}
+input[type=number]{flex:1 1 80px;min-width:70px}
+input[type=range]{flex:2 1 100px;min-width:80px;accent-color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#eef2f6;border-radius:10px;padding:4px;margin:0 8px 10px 0}
+.seg button,.btn{font:inherit;font-size:14px;border:1px solid transparent;border-radius:8px;padding:6px 12px;cursor:pointer;background:transparent;color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.btn{border-color:#c9d3dd;background:#fff}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.badge.ok{background:#e3f5ea;color:var(--ok)}.badge.warn{background:#fff3dc;color:var(--warn)}.badge.bad{background:#fbe5e3;color:var(--bad)}.badge.neutral{background:#eef2f6;color:var(--muted)}
+pre{background:#f3f6f9;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px;max-height:460px;overflow:auto;margin:0}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600}
+.callout{border-left:4px solid var(--accent);background:#eef6f5;padding:10px 14px;border-radius:8px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:#fff8ea}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6f9;border-radius:6px;padding:6px 10px;margin:6px 0;overflow-x:auto;font-size:13px}
+.metrics{display:flex;gap:18px;flex-wrap:wrap}.metric .v{font-size:24px;font-weight:700}.metric .l{font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:6px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg.chart{width:100%;height:auto;display:block}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hub .card{display:flex;flex-direction:column;margin:0}.hub .card p{flex:1}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.pill{font-size:12px;color:var(--muted)}
+.row-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.row-item .n{font-weight:700;min-width:22px;color:var(--muted)}
+
+.detail-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;background:#fbfcfd}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html">AI Tools Suite</a>
+<a class="lnk" href="../index.html">Home</a>
+<a class="lnk" href="../voltcraft/">VoltCraft Lab</a>
+<a class="lnk" href="../adspark/">AdSpark Studio</a>
+<a class="lnk active" href="../ghatscore/">GhatScore</a>
+</nav>
+<main>
+<h1>GhatScore — Malabar &amp; Wayanad Hill Land &amp; Safety Explorer</h1>
+<p class="lead">A ranked directory of 13 hill-land pockets around Areekode, comparing indicative price ranges, road distance, terrain and recorded safety notes, with the cents a chosen budget could buy.</p>
+
+<div class="card callout warn" id="diligence">
+  <strong>Verify before any advance.</strong> These are locality-level indicative market ranges, not listings, valuations or approvals. Check the exact survey number on the GSI 2022 Landslide Susceptibility Map at <a href="https://sdma.kerala.gov.in/hazard-maps/" rel="noopener">sdma.kerala.gov.in</a> and the Fair Value at <a href="https://igr.kerala.gov.in" rel="noopener">igr.kerala.gov.in</a>, and confirm title before paying.
+  <p class="caption" style="margin-top:8px">Overall Score is a directory ranking, not an official rating: 40% safety grade, 30% upside grade, 20% lower midpoint price per cent, and 10% shorter road distance from Areekode. It is left blank where a price, a road distance, or a safety grade was not recorded. Estimated cents use the low and high ends of each indicative range.</p>
+</div>
+
+<div class="card" id="filters">
+  <h2>Filters</h2>
+  <div class="grid">
+    <label class="f"><span style="display:flex;justify-content:space-between"><span>Budget</span><span id="budgetV"></span></span><input type="range" id="budget" min="500000" max="5000000" step="50000" value="1000000" style="width:100%;margin-top:6px"></label>
+    <label class="f"><span style="display:flex;justify-content:space-between"><span>Max road distance from Areekode</span><span id="roadV"></span></span><input type="range" id="maxRoad" min="8" max="110" step="1" value="110" style="width:100%;margin-top:6px"></label>
+    <label class="f">Safety<select id="safety"><option value="all">All</option><option value="safer">Safer only</option><option value="hide">Hide caution</option></select></label>
+    <label class="f">Terrain<select id="terrain"><option>All</option><option>Gentle slopes &amp; foothills</option><option>Interior hills</option><option>Rolling plateau</option><option>Steep or tourist ridge</option></select></label>
+    <label class="f">Sort by<select id="sort"><option>Overall Score</option><option>Lowest Price/cent</option><option>Closest to Areekode</option><option>Highest Safety</option></select></label>
+    <label class="f">Search<input type="search" id="query" placeholder="Pocket, belt or terrain"></label>
+  </div>
+  <p class="caption" id="count" style="margin-top:10px"></p>
+</div>
+
+<div class="card" id="ranked">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <h2>Ranked pockets</h2>
+    <div class="seg" id="view"><button data-v="list" class="on">List</button><button data-v="table">Table</button></div>
+  </div>
+  <div id="results"></div>
+  <div class="actions" id="detailButtons" style="margin-top:12px"></div>
+  <div id="detail"></div>
+</div>
+
+<div class="card" id="chart">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <h2>Price and distance</h2>
+    <div class="seg" id="xAxis"><button data-v="road" class="on">Road km</button><button data-v="score">Score</button></div>
+  </div>
+  <p class="caption">Each dot is one pocket. Price is the midpoint of the indicative range, in ₹ thousand per cent. Dots are coloured by safety grade. Pockets without a recorded price are omitted.</p>
+  <div id="scatter"></div>
+</div>
+
+<div class="card" id="checklist">
+  <h2>Checklist</h2>
+  <ol>
+    <li><strong>Patta / Janmam title</strong> — match the seller, survey number and extent on the title documents.</li>
+    <li><strong>GSI 2022 Low-susceptibility check</strong> — look up the exact survey location on the landslide susceptibility map at <a href="https://sdma.kerala.gov.in/hazard-maps/" rel="noopener">sdma.kerala.gov.in</a>.</li>
+    <li><strong>ESA / forest buffer</strong> — check whether the parcel falls in an ecologically sensitive area or a forest buffer.</li>
+    <li><strong>Road access</strong> — confirm a legal, usable road to the plot, not only a path shown by the seller.</li>
+    <li><strong>Fair Value check</strong> — compare the quote with the registered Fair Value at <a href="https://igr.kerala.gov.in" rel="noopener">igr.kerala.gov.in</a>.</li>
+  </ol>
+</div>
+
+<div class="card" id="model">
+  <h2>Directory business model</h2>
+  <p class="caption">Illustrative preview only. The price and member count are assumptions you can change; they are not recorded revenue.</p>
+  <div class="grid">
+    <label class="f"><span style="display:flex;justify-content:space-between"><span>Assumed membership price</span><span id="mpV"></span></span><input type="range" id="mp" min="3" max="30" step="1" value="9" style="width:100%;margin-top:6px"></label>
+    <label class="f"><span style="display:flex;justify-content:space-between"><span>Assumed paying members</span><span id="memV"></span></span><input type="range" id="mem" min="10" max="3000" step="10" value="100" style="width:100%;margin-top:6px"></label>
+  </div>
+  <p id="modelText"></p>
+  <div class="tablewrap"><table id="modelTable"></table></div>
+</div>
+
+<div class="card">
+  <h2>Sources</h2>
+  <ul>
+    <li>Locality distances, indicative price ranges and KSDMA/GSI safety notes compiled for this directory.</li>
+    <li><a href="https://sdma.kerala.gov.in/hazard-maps/" rel="noopener">KSDMA hazard maps</a> (sdma.kerala.gov.in)</li>
+    <li><a href="https://igr.kerala.gov.in" rel="noopener">Kerala Registration — Fair Value</a> (igr.kerala.gov.in)</li>
+  </ul>
+</div>
+</main>
+<footer>GhatScore · part of the <a href="../index.html">AI Tools Suite</a></footer>
+<script>
+
+(function () {
+"use strict";
+var POCKETS = [
+  { id: "koodaranji", name: "Lower Koodaranji / Pulloorampara foothills", belt: "Koodaranji belt", straightKm: 12.4, roadKm: 19.7, roadLabel: "19.7 km", priceLow: 40000, priceHigh: 65000, priceLabel: "₹40k–₹65k/cent", priceNote: "Indicative small-plot range", terrain: "Gentle foothill ridge", group: "Gentle slopes & foothills", safety: "Safer", safetyNote: "Lower ridge; avoid the steep upper wards.", upside: "High", upsideNote: "Kozhikode weekend spillover and Kakkadampoyil proximity. Anakkampoyil–Meppadi tunnel work has been paused since the July 2026 Kalladi landslide, pending SEIAA review.", checks: ["Stay on the lower ridge; exclude steep upper wards such as Nayadampoyil and Valamthode.", "Do not pay a premium on tunnel-corridor expectations while that work remains paused."] },
+  { id: "vettilappara", name: "Vettilappara (lower spurs)", belt: "Areekode–Manjeri belt", straightKm: 5.0, roadKm: 7.7, roadLabel: "7.7 km", priceLow: 45000, priceHigh: 70000, priceLabel: "₹45k–₹70k/cent", priceNote: "Indicative small-plot range", terrain: "Gentle mid-slope", group: "Gentle slopes & foothills", safety: "Safer", safetyNote: "Flatter lower spurs, away from stream cuts.", upside: "High", upsideNote: "Closest scenic hill belt to Areekode–Manjeri.", checks: ["Keep to the flatter lower spurs and away from stream cuts."] },
+  { id: "odakkayam", name: "Odakkayam (lower gentle slopes)", belt: "Areekode belt", straightKm: 9.9, roadKm: 14.2, roadLabel: "14.2 km", priceLow: 50000, priceHigh: 70000, priceLabel: "₹50k–₹70k/cent", priceNote: "Indicative small-plot range", terrain: "Valley-view spur", group: "Gentle slopes & foothills", safety: "Moderate-Safe", safetyNote: "Stick to the gentle lower ridges.", upside: "High", upsideNote: "Quiet scenic valley views near Areekode.", checks: ["Stick to the gentle lower ridges."] },
+  { id: "perumpoola", name: "Perumpoola (Koodaranji belt)", belt: "Koodaranji belt", straightKm: 13.9, roadKm: 25.0, roadLabel: "25.0 km", priceLow: 25000, priceHigh: 45000, priceLabel: "₹25k–₹45k/cent", priceNote: "Smaller parcels; bulk land ₹18–₹20 lakh/acre", terrain: "Interior hill pocket", group: "Interior hills", safety: "Moderate", safetyNote: "Verify slope and stream buffer.", upside: "Medium-High", upsideNote: "Interior hill pocket in the Koodaranji belt.", checks: ["Verify the slope and the stream buffer on the parcel."] },
+  { id: "poovaramthodu", name: "Poovaramthodu", belt: "Interior hills", straightKm: 17.1, roadKm: 27.4, roadLabel: "27.4 km", priceLow: 25000, priceHigh: 45000, priceLabel: "₹25k–₹45k/cent", priceNote: "Smaller parcels; bulk land ₹18–₹20 lakh/acre", terrain: "Interior hill village", group: "Interior hills", safety: "Moderate", safetyNote: "Check the GSI slope layer.", upside: "Medium-High", upsideNote: "Interior hill village.", checks: ["Check the parcel on the GSI slope layer."] },
+  { id: "kurumbalangode", name: "Kurumbalangode (Nilambur belt)", belt: "Nilambur belt", straightKm: 23.6, roadKm: 41.4, roadLabel: "41.4 km", priceLow: 20000, priceHigh: 45000, priceLabel: "₹20k–₹45k/cent", priceNote: "From ₹14–₹30 lakh/acre", terrain: "Foothill / plantation belt", group: "Gentle slopes & foothills", safety: "Moderate", safetyNote: "Check the local landslide hazard zonation.", upside: "Medium", upsideNote: "Foothill and plantation belt.", checks: ["Check the local landslide hazard zonation (LHZ)."] },
+  { id: "korome", name: "Korome (Wayanad)", belt: "Wayanad", straightKm: 59.6, roadKm: 99.3, roadLabel: "99.3 km", priceLow: 45000, priceHigh: 65000, priceLabel: "₹45k–₹65k/cent", priceNote: "Small plots; ₹35–₹36 lakh/acre", terrain: "Rolling plateau", group: "Rolling plateau", safety: "Safer", safetyNote: "Gentler plateau than the steep ghats; check wildlife proximity.", upside: "High", upsideNote: "Wayanad brand plus plateau terrain.", checks: ["Check proximity to wildlife corridors."] },
+  { id: "pulpally", name: "Pulpally / Mullankolly (Wayanad)", belt: "Wayanad", straightKm: 63.4, roadKm: 94.7, roadLabel: "94.7–97.3 km", priceLow: 60000, priceHigh: 80000, priceLabel: "₹60k–₹80k/cent", priceNote: "25-cent residential plots", terrain: "Rolling plateau", group: "Rolling plateau", safety: "Safer", safetyNote: "Gentler plateau; check the wildlife corridor.", upside: "High", upsideNote: "Wayanad plateau.", checks: ["Check the wildlife corridor.", "Straight-line distance from Areekode is 63.4–66.0 km across the two localities."] },
+  { id: "venmani", name: "Venmani (Wayanad)", belt: "Wayanad", straightKm: 66.4, roadKm: 107.4, roadLabel: "107.4 km", priceLow: 45000, priceHigh: 65000, priceLabel: "₹45k–₹65k/cent", priceNote: "From ₹35–₹36 lakh/acre", terrain: "Scenic hill plateau", group: "Rolling plateau", safety: "Moderate-Safe", safetyNote: "Check the GSI layer for the specific parcel.", upside: "Medium-High", upsideNote: "Scenic hill plateau.", checks: ["Check the specific parcel on the GSI 2022 layer."] },
+  { id: "nayadampoyil", name: "Nayadampoyil (Koodaranji upper)", belt: "Koodaranji belt", straightKm: 14.7, roadKm: 28.5, roadLabel: "28.5 km", priceLow: null, priceHigh: null, priceLabel: "Not recorded", priceNote: "Described only as indicative higher tourist-belt pricing", terrain: "Steep upper escarpment", group: "Steep or tourist ridge", safety: "Caution", safetyNote: "Avoid steep slopes. KSDMA documented 2018 debris flows and slumps.", upside: "Risk-capped", upsideNote: "Upside is capped by slope risk.", checks: ["Avoid steep slopes: KSDMA documented debris flows and slumps here in 2018.", "No numeric price range is recorded for this pocket."] },
+  { id: "kakkadampoyil", name: "Kakkadampoyil / Valamthode (benchmark)", belt: "Koodaranji belt", straightKm: 13.2, roadKm: 18.8, roadLabel: "18.8 km", priceLow: 250000, priceHigh: 325000, priceLabel: "₹2.5L–₹3.25L/cent", priceNote: "Tourist-belt benchmark", terrain: "Tourist hilltop", group: "Steep or tourist ridge", safety: "Caution", safetyNote: "Caution on steep Valamthode and upper wards, which have a KSDMA debris-flow history.", upside: "Already priced in", upsideNote: "Tourist-belt pricing already reflects demand.", checks: ["Treat steep Valamthode and upper wards with caution; KSDMA records a debris-flow history."] },
+  { id: "akampadam", name: "Akampadam (Nilambur belt)", belt: "Nilambur belt", straightKm: 19.4, roadKm: 33.0, roadLabel: "33.0 km", priceLow: 14000, priceHigh: 30000, priceLabel: "₹14k–₹30k/cent", priceNote: "Converted from ₹14–₹30 lakh/acre (100 cents per acre)", terrain: "Steep western ghat slope", group: "Steep or tourist ridge", safety: "Caution", safetyNote: "High debris-flow hazard in the Nilambur landslide hazard zonation study.", upside: "Risk-capped", upsideNote: "Upside is capped by debris-flow hazard.", checks: ["High debris-flow hazard is flagged in the Nilambur LHZ study.", "The per-cent range is a unit conversion of the acre range, not a separate small-plot quote."] },
+  { id: "vythiri", name: "Vythiri (tourist benchmark)", belt: "Wayanad tourist hub", straightKm: null, roadKm: null, roadLabel: "Not recorded", priceLow: 120000, priceHigh: 200000, priceLabel: "₹1.2L–₹2.0L/cent", priceNote: "Tourist-hub benchmark", terrain: "High-range tourist ridge", group: "Steep or tourist ridge", safety: "Check GSI", safetyNote: "Check the GSI layer strictly. No safety grade was recorded for this benchmark.", upside: "Already priced in", upsideNote: "Tourist-hub pricing already reflects demand.", checks: ["Check the GSI layer strictly.", "Distance from Areekode is not recorded, so a road-distance cap leaves this benchmark out."] }
+];
+var SAFETY_SCORE = { "Safer": 100, "Moderate-Safe": 75, "Moderate": 50, "Caution": 15, "Check GSI": null };
+var UPSIDE_SCORE = { "High": 100, "Medium-High": 70, "Medium": 45, "Already priced in": 25, "Risk-capped": 10 };
+var SAFETY_RANK = { "Safer": 0, "Moderate-Safe": 1, "Moderate": 2, "Check GSI": 3, "Caution": 4 };
+var SAFETY_COLOR = { "Safer": "#1b7f4b", "Moderate-Safe": "#3b5bdb", "Moderate": "#a86400", "Caution": "#b3261e", "Check GSI": "#6b7280" };
+var PRICED = POCKETS.filter(function (p) { return p.priceLow !== null && p.priceHigh !== null; });
+var MID_MIN = Math.min.apply(null, PRICED.map(function (p) { return (p.priceLow + p.priceHigh) / 2; }));
+var MID_MAX = Math.max.apply(null, PRICED.map(function (p) { return (p.priceLow + p.priceHigh) / 2; }));
+var withRoad = POCKETS.filter(function (p) { return p.roadKm !== null; });
+var ROAD_MIN = Math.min.apply(null, withRoad.map(function (p) { return p.roadKm; }));
+var ROAD_MAX = Math.max.apply(null, withRoad.map(function (p) { return p.roadKm; }));
+function midpoint(p) { if (p.priceLow === null || p.priceHigh === null) return null; return (p.priceLow + p.priceHigh) / 2; }
+function overallScore(p) {
+  var mid = midpoint(p);
+  if (mid === null || p.roadKm === null) return null;
+  var safety = SAFETY_SCORE[p.safety];
+  if (safety === null || safety === undefined) return null;
+  var afford = ((MID_MAX - mid) / (MID_MAX - MID_MIN)) * 100;
+  var near = ((ROAD_MAX - p.roadKm) / (ROAD_MAX - ROAD_MIN)) * 100;
+  return Math.round(0.4 * safety + 0.3 * UPSIDE_SCORE[p.upside] + 0.2 * afford + 0.1 * near);
+}
+function lakh(n) { var v = n / 100000; return "₹" + (Number.isInteger(v) ? v.toFixed(0) : v.toFixed(1)) + " lakh"; }
+function centsRange(p, budget) {
+  if (p.priceLow === null || p.priceHigh === null) return "Not estimated";
+  return (budget / p.priceHigh).toFixed(1) + "–" + (budget / p.priceLow).toFixed(1);
+}
+function safetyCls(s) { if (s === "Safer") return "ok"; if (s === "Caution") return "bad"; if (s === "Moderate") return "warn"; return "neutral"; }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function shortName(p) { return p.name.split(" (")[0]; }
+
+var st = { budget: 1000000, safetyFilter: "all", maxRoad: 110, terrain: "All", query: "", sort: "Overall Score", view: "list", xAxis: "road", openId: null, memberPrice: 9, members: 100 };
+function $(id) { return document.getElementById(id); }
+
+function visibleRows() {
+  var q = st.query.trim().toLowerCase();
+  var rows = POCKETS.filter(function (p) {
+    if (st.safetyFilter === "safer" && p.safety !== "Safer") return false;
+    if (st.safetyFilter === "hide" && p.safety === "Caution") return false;
+    if (st.maxRoad < 110) { if (p.roadKm === null || p.roadKm > st.maxRoad) return false; }
+    if (st.terrain !== "All" && p.group !== st.terrain) return false;
+    if (q && (p.name + " " + p.belt + " " + p.terrain + " " + p.safety).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  var sorted = rows.slice();
+  sorted.sort(function (a, b) {
+    if (st.sort === "Lowest Price/cent") {
+      var am = midpoint(a), bm = midpoint(b);
+      if (am === null && bm === null) return 0;
+      if (am === null) return 1;
+      if (bm === null) return -1;
+      return am - bm;
+    }
+    if (st.sort === "Closest to Areekode") {
+      if (a.roadKm === null && b.roadKm === null) return 0;
+      if (a.roadKm === null) return 1;
+      if (b.roadKm === null) return -1;
+      return a.roadKm - b.roadKm;
+    }
+    if (st.sort === "Highest Safety") {
+      var d = SAFETY_RANK[a.safety] - SAFETY_RANK[b.safety];
+      if (d !== 0) return d;
+      return (overallScore(b) === null ? -1 : overallScore(b)) - (overallScore(a) === null ? -1 : overallScore(a));
+    }
+    return (overallScore(b) === null ? -1 : overallScore(b)) - (overallScore(a) === null ? -1 : overallScore(a));
+  });
+  return sorted;
+}
+
+function scatterSvg(pts, xAxis) {
+  if (!pts.length) return '<p class="caption">No pockets with a recorded price match the current filters.</p>';
+  var W = 680, H = 380, L = 64, R = 24, T = 20, B = 52;
+  var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; });
+  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+  var y1 = Math.max.apply(null, ys);
+  var xPad = (x1 - x0) * 0.08 || 5;
+  x0 = Math.max(0, x0 - xPad); x1 = x1 + xPad;
+  var yMax = Math.ceil(y1 / 50) * 50 || 50;
+  function sx(x) { return L + ((x - x0) / (x1 - x0 || 1)) * (W - L - R); }
+  function sy(y) { return T + (1 - y / yMax) * (H - T - B); }
+  var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Scatter chart of midpoint price per cent">';
+  for (var i = 0; i <= 4; i++) {
+    var yv = (yMax * i) / 4, y = sy(yv);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e1e7ee"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#5b6b7a">₹' + yv.toFixed(0) + 'k</text>';
+    var xv = x0 + ((x1 - x0) * i) / 4;
+    s += '<text x="' + sx(xv) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#5b6b7a">' + xv.toFixed(0) + (xAxis === "road" ? " km" : "") + '</text>';
+  }
+  s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12">' + (xAxis === "road" ? "Road distance from Areekode" : "Overall Score") + '</text>';
+  s += '<text x="' + L + '" y="13" font-size="12">Midpoint price (₹k/cent)</text>';
+  pts.forEach(function (p) {
+    s += '<circle cx="' + sx(p.x).toFixed(1) + '" cy="' + sy(p.y).toFixed(1) + '" r="6" fill="' + SAFETY_COLOR[p.series] + '" fill-opacity="0.85"><title>' + esc(p.label + " · ₹" + p.y.toFixed(1) + "k/cent · " + p.series) + '</title></circle>';
+    s += '<text x="' + (sx(p.x) + 8).toFixed(1) + '" y="' + (sy(p.y) - 7).toFixed(1) + '" font-size="10" fill="#3b4a59">' + esc(p.label.split(" (")[0]) + '</text>';
+  });
+  s += "</svg>";
+  var grades = ["Safer", "Moderate-Safe", "Moderate", "Caution", "Check GSI"].filter(function (g) { return pts.some(function (p) { return p.series === g; }); });
+  var lg = '<div class="legend">' + grades.map(function (g) { return '<span><i style="background:' + SAFETY_COLOR[g] + ';height:10px;width:10px;border-radius:50%"></i>' + g + "</span>"; }).join("") + "</div>";
+  return lg + s;
+}
+
+function render() {
+  var vis = visibleRows();
+  $("budgetV").textContent = lakh(st.budget);
+  $("roadV").textContent = st.maxRoad >= 110 ? "Any distance" : st.maxRoad + " km";
+  $("count").textContent = vis.length + " of " + POCKETS.length + " pockets shown. Budget " + lakh(st.budget) + ".";
+  Array.prototype.forEach.call($("view").querySelectorAll("button"), function (b) { b.className = b.getAttribute("data-v") === st.view ? "on" : ""; });
+  Array.prototype.forEach.call($("xAxis").querySelectorAll("button"), function (b) { b.className = b.getAttribute("data-v") === st.xAxis ? "on" : ""; });
+
+  var html = "";
+  if (!vis.length) html = '<p class="caption">No pockets match these filters.</p>';
+  else if (st.view === "list") {
+    html = vis.map(function (p, i) {
+      var sc = overallScore(p);
+      return '<div class="row-item"><span class="n">' + (i + 1) + '</span><div style="flex:1"><strong>' + esc(p.name) + '</strong><div class="caption" style="margin:2px 0 0">' +
+        esc(p.priceLabel + " · " + p.roadLabel + " by road · " + centsRange(p, st.budget) + " cents at " + lakh(st.budget) + " · Upside " + p.upside + (sc === null ? "" : " · Score " + sc)) +
+        '</div></div><span class="badge ' + safetyCls(p.safety) + '">' + esc(p.safety) + "</span></div>";
+    }).join("");
+  } else {
+    html = '<div class="tablewrap"><table><thead><tr><th class="num">#</th><th>Pocket</th><th>Safety</th><th class="num">Price/cent</th><th class="num">Road km</th><th class="num">Est. cents</th><th>Upside</th><th class="num">Score</th></tr></thead><tbody>' +
+      vis.map(function (p, i) {
+        var sc = overallScore(p);
+        return '<tr><td class="num">' + (i + 1) + "</td><td>" + esc(p.name) + '</td><td><span class="badge ' + safetyCls(p.safety) + '">' + esc(p.safety) + '</span></td><td class="num">' + esc(p.priceLabel) + '</td><td class="num">' + esc(p.roadLabel) + '</td><td class="num">' + centsRange(p, st.budget) + "</td><td>" + esc(p.upside) + '</td><td class="num">' + (sc === null ? "—" : sc) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+  }
+  $("results").innerHTML = html;
+  $("detailButtons").innerHTML = vis.map(function (p) {
+    return '<button class="btn' + (st.openId === p.id ? " on" : "") + '" data-id="' + p.id + '">' + esc((st.openId === p.id ? "Hide " : "") + shortName(p)) + "</button>";
+  }).join("");
+
+  var open = st.openId ? POCKETS.filter(function (p) { return p.id === st.openId; })[0] : null;
+  if (open && vis.indexOf(open) < 0) open = null;
+  if (open) {
+    var rows = [
+      ["Belt", open.belt],
+      ["Straight-line from Areekode", open.straightKm === null ? "Not recorded" : open.id === "pulpally" ? "63.4–66.0 km" : open.straightKm.toFixed(1) + " km"],
+      ["Road from Areekode", open.roadLabel],
+      ["Indicative price", open.priceLabel + " · " + open.priceNote],
+      ["Terrain", open.terrain],
+      ["Safety", open.safety + " — " + open.safetyNote],
+      ["Future upside", open.upside + " — " + open.upsideNote],
+      ["Est. cents at " + lakh(st.budget), centsRange(open, st.budget)],
+      ["Overall Score", overallScore(open) === null ? "Not scored" : String(overallScore(open))]
+    ];
+    var checks = ["Confirm clear Patta or Janmam title for the survey number.", "Check the exact location on the GSI 2022 Landslide Susceptibility Map and prefer Low-susceptibility zones: sdma.kerala.gov.in", "Check ESA and forest-buffer restrictions.", "Confirm legal road access to the parcel.", "Compare the asking price with Fair Value at igr.kerala.gov.in."].concat(open.checks);
+    $("detail").innerHTML = '<div class="detail-card"><h3>' + esc(open.name) + '</h3><div class="tablewrap"><table><thead><tr><th>Field</th><th>Recorded note</th></tr></thead><tbody>' +
+      rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table></div><ul>" +
+      checks.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul></div>";
+  } else $("detail").innerHTML = "";
+
+  var pts = vis.filter(function (p) { return midpoint(p) !== null && (st.xAxis === "road" ? p.roadKm !== null : overallScore(p) !== null); })
+    .map(function (p) { return { x: st.xAxis === "road" ? p.roadKm : overallScore(p), y: midpoint(p) / 1000, label: p.name, series: p.safety }; });
+  $("scatter").innerHTML = scatterSvg(pts, st.xAxis);
+
+  var annual = st.memberPrice * st.members * 12;
+  $("mpV").textContent = "$" + st.memberPrice + "/month";
+  $("memV").textContent = st.members.toLocaleString("en-US") + " members";
+  $("modelText").textContent = "At $" + st.memberPrice + " per month and " + st.members.toLocaleString("en-US") + " paying members, annual recurring revenue would be $" + Math.round(annual).toLocaleString("en-US") + ". A paid directory earns this way by charging for full rankings, saved filters or listing placement, after the free comparison has an audience.";
+  $("modelTable").innerHTML = '<thead><tr><th class="num">Paying members</th><th class="num">Annual revenue at this price (illustrative)</th></tr></thead><tbody>' +
+    [100, 500, 1000, 2800].map(function (n) { return '<tr><td class="num">' + n.toLocaleString("en-US") + '</td><td class="num">$' + Math.round(st.memberPrice * n * 12).toLocaleString("en-US") + "</td></tr>"; }).join("") + "</tbody>";
+}
+
+function init() {
+  render();
+  $("budget").addEventListener("input", function (e) { st.budget = Number(e.target.value) || 1000000; render(); });
+  $("maxRoad").addEventListener("input", function (e) { st.maxRoad = Number(e.target.value) || 110; render(); });
+  $("safety").addEventListener("change", function (e) { st.safetyFilter = e.target.value; render(); });
+  $("terrain").addEventListener("change", function (e) { st.terrain = e.target.value; render(); });
+  $("sort").addEventListener("change", function (e) { st.sort = e.target.value; render(); });
+  $("query").addEventListener("input", function (e) { st.query = e.target.value; render(); });
+  $("view").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.view = b.getAttribute("data-v"); render(); } });
+  $("xAxis").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.xAxis = b.getAttribute("data-v"); render(); } });
+  $("detailButtons").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var id = b.getAttribute("data-id"); st.openId = st.openId === id ? null : id; render(); });
+  $("mp").addEventListener("input", function (e) { st.memberPrice = Number(e.target.value) || 9; render(); });
+  $("mem").addEventListener("input", function (e) { st.members = Number(e.target.value) || 10; render(); });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+if (typeof module !== "undefined" && module.exports) module.exports = { POCKETS: POCKETS, overallScore: overallScore, centsRange: centsRange, midpoint: midpoint };
+})();
+</script>
+</body>
+</html>

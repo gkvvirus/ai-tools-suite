@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoltCraft Lab — Power Electronics &amp; EV Design Calculators</title>
+<meta name="description" content="Three-phase inverter loss and thermal calculator, DC-link capacitor sizing, and EV drive power, torque and range estimates.">
+<style>:root{--bg:#f5f7fa;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#e1e7ee;--accent:#0f6e6b;--accent-ink:#fff;--ok:#1b7f4b;--warn:#a86400;--bad:#b3261e;--c0:#0f6e6b;--c1:#c45c26;--c2:#3b5bdb;--c3:#8a4fbf;--c4:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}
+.nav{position:sticky;top:0;z-index:10;background:#0f1c2b;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 18px}
+.nav .brand{font-weight:700;color:#fff;text-decoration:none;margin-right:auto}
+.nav a.lnk{color:#cfd8e3;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:14px}
+.nav a.lnk:hover,.nav a.lnk.active{background:#1f3247;color:#fff}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.caption{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label.f{display:block;font-size:13px;color:var(--muted)}
+label.f .row{display:flex;gap:8px;align-items:center;margin-top:4px}
+input[type=number],input[type=text],input[type=search],select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #c9d3dd;border-radius:8px;padding:7px 9px;width:100%}
+input[type=number]{flex:1 1 80px;min-width:70px}
+input[type=range]{flex:2 1 100px;min-width:80px;accent-color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#eef2f6;border-radius:10px;padding:4px;margin:0 8px 10px 0}
+.seg button,.btn{font:inherit;font-size:14px;border:1px solid transparent;border-radius:8px;padding:6px 12px;cursor:pointer;background:transparent;color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.btn{border-color:#c9d3dd;background:#fff}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.badge.ok{background:#e3f5ea;color:var(--ok)}.badge.warn{background:#fff3dc;color:var(--warn)}.badge.bad{background:#fbe5e3;color:var(--bad)}.badge.neutral{background:#eef2f6;color:var(--muted)}
+pre{background:#f3f6f9;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px;max-height:460px;overflow:auto;margin:0}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600}
+.callout{border-left:4px solid var(--accent);background:#eef6f5;padding:10px 14px;border-radius:8px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:#fff8ea}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6f9;border-radius:6px;padding:6px 10px;margin:6px 0;overflow-x:auto;font-size:13px}
+.metrics{display:flex;gap:18px;flex-wrap:wrap}.metric .v{font-size:24px;font-weight:700}.metric .l{font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:6px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg.chart{width:100%;height:auto;display:block}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hub .card{display:flex;flex-direction:column;margin:0}.hub .card p{flex:1}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.pill{font-size:12px;color:var(--muted)}
+.row-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.row-item .n{font-weight:700;min-width:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html">AI Tools Suite</a>
+<a class="lnk" href="../index.html">Home</a>
+<a class="lnk active" href="../voltcraft/">VoltCraft Lab</a>
+<a class="lnk" href="../adspark/">AdSpark Studio</a>
+<a class="lnk" href="../ghatscore/">GhatScore</a>
+</nav>
+<main>
+<h1>VoltCraft Lab</h1>
+<p class="lead">Power Electronics &amp; EV Design Calculators — a v1 workbench for three-phase inverter losses and junction temperature, DC-link capacitor sizing, and EV drive power, torque and range, using standard textbook models.</p>
+
+<div class="seg" id="tabs" role="tablist">
+  <button data-tab="inverter" class="on">Inverter Loss &amp; Thermal</button>
+  <button data-tab="dclink">DC-Link Capacitor</button>
+  <button data-tab="ev">EV Drive &amp; Range</button>
+</div>
+
+<section id="tab-inverter">
+  <div class="card">
+    <h2>Inverter inputs</h2>
+    <p class="caption">Generic example presets. Switching energies are datasheet values at V_ref and I_ref.</p>
+    <div class="seg" id="invPresets"></div>
+    <label class="f" style="max-width:320px">Device type
+      <select id="invDevice"><option value="sic">SiC MOSFET</option><option value="igbt">IGBT with anti-parallel diode</option></select>
+    </label>
+    <div class="grid" id="invFields" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <h2>Inverter results</h2>
+    <p><span class="badge" id="invBadge"></span></p>
+    <div class="tablewrap"><table id="invResults"></table></div>
+    <p class="caption" id="invPfNote"></p>
+  </div>
+  <div class="card">
+    <h2>Loss breakdown across switching frequency</h2>
+    <p class="caption">Six switch positions, 5 kHz to 50 kHz. Conduction loss does not change with frequency.</p>
+    <div id="invBars"></div>
+  </div>
+  <div class="card">
+    <h2>Junction temperature and efficiency across switching frequency</h2>
+    <p class="caption">Dashed marker: the switching frequency entered above.</p>
+    <div id="invDual"></div>
+  </div>
+  <div class="card"><details><summary>Physics &amp; equations — inverter</summary>
+    <p>Output power uses the fundamental phase voltage of sinusoidal PWM, V_ph,rms = M · V_dc / (2√2). M above 1 is the overmodulation or space-vector range up to 1.15.</p>
+    <div class="eq">P_out = 3 · (M · V_dc / (2√2)) · I_rms · cos φ</div>
+    <p>SiC MOSFET: with synchronous rectification the channel carries the phase current whenever that switch is commanded on, so each leg dissipates R_ds(on) · I_rms² and each switch half of it.</p>
+    <div class="eq">P_cond,sw = R_ds(on) · I_rms² / 2</div>
+    <p>SiC switching loss scales the datasheet energies linearly with voltage and with the average absolute phase current, (2/π) · Î.</p>
+    <div class="eq">P_sw,sw = f_sw · (E_on + E_off) · (V_dc / V_ref) · ((2/π) · Î / I_ref)</div>
+    <p>IGBT: the transistor conducts only the forward half cycle and the diode the reverse half. Average and RMS device currents follow the standard sinusoidal-PWM expressions.</p>
+    <div class="eq">I_avg,T = Î (1/(2π) + M cos φ / 8) ,   I_rms,T² = Î² (1/8 + M cos φ / (3π))</div>
+    <div class="eq">P_cond,T = V_ce0 · I_avg,T + r_ce · I_rms,T²</div>
+    <p>The diode uses the same forms with the minus sign. IGBT switching and diode recovery use the half-cycle average current Î/π.</p>
+    <div class="eq">P_sw,T = f_sw · (E_on + E_off) · (V_dc / V_ref) · ((Î/π) / I_ref)</div>
+    <p>Efficiency and the thermal stack assume one heatsink shared by all six switch positions. A switch position is one MOSFET, or one IGBT plus its diode.</p>
+    <div class="eq">η = P_out / (P_out + P_loss)</div>
+    <div class="eq">T_s = T_a + P_loss · R_th(s-a) ,   T_j = T_s + P_pos · [R_th(c-s) + R_th(j-c)]</div>
+    <p>Ignored: dead time, gate-drive loss, temperature dependence of R_ds(on) and switching energy, and harmonic current. Treat the result as a first-order estimate.</p>
+  </details></div>
+</section>
+
+<section id="tab-dclink" hidden>
+  <div class="card"><h2>DC-link inputs</h2><div class="grid" id="dcFields"></div></div>
+  <div class="card"><h2>DC-link results</h2><div class="tablewrap"><table id="dcResults"></table></div></div>
+  <div class="card">
+    <h2>DC-link RMS ripple current versus modulation index</h2>
+    <p class="caption">Ripple current in amperes at the phase current entered above, for three power factors.</p>
+    <div id="dcChart"></div>
+  </div>
+  <div class="card"><details><summary>Physics &amp; equations — DC link</summary>
+    <p>Kolar and Round (2006) give the RMS current in the DC-link capacitor of a two-level three-phase PWM inverter when the DC source supplies only the average current. The published expression carries a factor 2M under the root.</p>
+    <div class="eq">I_c,rms = I_rms · √( 2M · ( √3/(4π) + cos²φ · (√3/π − 9M/16) ) )</div>
+    <p>The radicand is clamped at zero. Over M = 0.1 to 1.15 and cos φ = 0.5 to 1 it stays positive; its smallest value on that range is at M = 0.1 and cos φ = 0.5.</p>
+    <p>Average DC current follows from power balance, P_dc = P_ac for an ideal inverter.</p>
+    <div class="eq">I_dc = (3√2 / 4) · M · I_rms · cos φ</div>
+    <p>Minimum capacitance is a first-order switching-ripple estimate: the capacitor exchanges the average DC current over about half a switching period.</p>
+    <div class="eq">C_min = I_dc / (2 · f_sw · ΔV_pp) ,   ΔV_pp = (ripple % / 100) · V_dc</div>
+    <div class="eq">P_ESR = I_c,rms² · ESR</div>
+    <p>Real sizing also checks the capacitor ripple-current rating, ESR ripple voltage, lifetime and temperature. Low-frequency ripple from an upstream rectifier is not included.</p>
+  </details></div>
+</section>
+
+<section id="tab-ev" hidden>
+  <div class="card">
+    <h2>EV drive inputs</h2>
+    <p class="caption">Generic example vehicles. Air density 1.225 kg/m³.</p>
+    <div class="seg" id="evPresets"></div>
+    <div class="grid" id="evFields"></div>
+  </div>
+  <div class="card"><h2>EV drive results</h2><div class="tablewrap"><table id="evResults"></table></div></div>
+  <div class="card">
+    <h2>Power and consumption versus speed</h2>
+    <p class="caption">20 to 160 km/h at the grade and vehicle entered above. Dashed marker: the cruising speed.</p>
+    <div id="evChart"></div>
+  </div>
+  <div class="card"><details><summary>Physics &amp; equations — EV drive</summary>
+    <p>Steady cruising balances aerodynamic drag, rolling resistance and the grade. The road angle comes from the grade percentage, θ = atan(grade/100).</p>
+    <div class="eq">F_aero = ½ ρ C_d A v² ,   F_roll = C_rr m g cos θ ,   F_grade = m g sin θ</div>
+    <div class="eq">F_t = F_aero + F_roll + F_grade</div>
+    <div class="eq">T_wheel = F_t · r ,   T_motor = T_wheel / G ,   n_motor = (v / r) · G · (60 / 2π)</div>
+    <p>Wheel power is F_t · v. When motoring, DC power is wheel power divided by the combined efficiency; when the net force is negative, regenerated power reaching the battery is wheel power multiplied by it.</p>
+    <div class="eq">P_wheel = F_t · v ,   E = P_dc / v_km/h ,   Range = E_batt / E</div>
+    <p>Speed converts as v (m/s) = km/h / 3.6. Consumption in Wh/km is DC power in watts divided by speed in km/h. Acceleration, auxiliaries and wind are not included, so range is a steady-speed estimate.</p>
+  </details></div>
+</section>
+
+<div class="card">
+  <h2>Design summary</h2>
+  <p class="caption">All three calculators, at their current inputs.</p>
+  <div class="actions"><button class="btn primary" id="copySummary">Export / Copy Design Summary</button><span id="copiedMsg" class="pill"></span></div>
+  <pre id="summary"></pre>
+</div>
+<div class="callout"><strong>Scope.</strong> First-order textbook estimates for early sizing. Confirm device data, thermal limits and measurements before a design is released.</div>
+</main>
+<footer>VoltCraft Lab · part of the <a href="../index.html">AI Tools Suite</a></footer>
+<script>
+
+(function () {
+"use strict";
+var G = 9.80665, RHO = 1.225;
+function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+function parseNum(s, fallback, lo, hi) {
+  var v = Number(s);
+  if (String(s).trim() === "" || !isFinite(v)) return fallback;
+  return clamp(v, lo, hi);
+}
+function fmt(v, d) {
+  if (d === undefined) d = 1;
+  if (!isFinite(v)) return "—";
+  return v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function niceCeil(v) {
+  if (!isFinite(v) || v <= 0) return 1;
+  var e = Math.pow(10, Math.floor(Math.log10(v)));
+  var n = v / e;
+  var steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  for (var i = 0; i < steps.length; i++) if (n <= steps[i] + 1e-9) return steps[i] * e;
+  return 10 * e;
+}
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+var COLORS = ["#0f6e6b", "#c45c26", "#3b5bdb", "#8a4fbf"];
+
+// ---------- inverter ----------
+var INV_FIELDS = [
+  { key: "vdc", label: "DC bus voltage V_dc", unit: "V", min: 12, max: 1500, step: 1, fallback: 400 },
+  { key: "irms", label: "RMS phase current I_rms", unit: "A", min: 1, max: 1200, step: 1, fallback: 436 },
+  { key: "fsw", label: "Switching frequency f_sw", unit: "kHz", min: 1, max: 100, step: 0.5, fallback: 10 },
+  { key: "m", label: "Modulation index M", unit: "", min: 0.05, max: 1.15, step: 0.01, fallback: 0.9 },
+  { key: "pf", label: "Power factor cos φ", unit: "", min: -1, max: 1, step: 0.01, fallback: 0.9 },
+  { key: "rds", label: "R_ds(on)", unit: "mΩ", min: 0.1, max: 200, step: 0.1, fallback: 3 },
+  { key: "vce", label: "IGBT threshold voltage V_ce0", unit: "V", min: 0, max: 3, step: 0.05, fallback: 0.8 },
+  { key: "rce", label: "IGBT slope resistance r_ce", unit: "mΩ", min: 0.05, max: 200, step: 0.05, fallback: 2 },
+  { key: "vf", label: "Diode threshold voltage V_f0", unit: "V", min: 0, max: 3, step: 0.05, fallback: 0.9 },
+  { key: "rd", label: "Diode slope resistance r_d", unit: "mΩ", min: 0.05, max: 200, step: 0.05, fallback: 1.2 },
+  { key: "eon", label: "Datasheet E_on", unit: "mJ", min: 0, max: 200, step: 0.1, fallback: 4.5 },
+  { key: "eoff", label: "Datasheet E_off", unit: "mJ", min: 0, max: 200, step: 0.1, fallback: 3.5 },
+  { key: "err", label: "Diode reverse recovery E_rr", unit: "mJ", min: 0, max: 200, step: 0.1, fallback: 2.5 },
+  { key: "vref", label: "Reference voltage V_ref", unit: "V", min: 10, max: 1500, step: 1, fallback: 400 },
+  { key: "iref", label: "Reference current I_ref", unit: "A", min: 1, max: 2000, step: 1, fallback: 300 },
+  { key: "rjc", label: "R_th(j-c) per switch", unit: "°C/W", min: 0.001, max: 10, step: 0.001, fallback: 0.08 },
+  { key: "rcs", label: "R_th(c-s) per switch", unit: "°C/W", min: 0, max: 10, step: 0.001, fallback: 0.03 },
+  { key: "rsa", label: "R_th(s-a), shared heatsink", unit: "°C/W", min: 0.001, max: 20, step: 0.001, fallback: 0.012 },
+  { key: "ta", label: "Ambient temperature T_a", unit: "°C", min: -40, max: 120, step: 1, fallback: 40 }
+];
+var INV_PRESETS = [
+  { id: "p400", label: "400V SiC EV Traction (150 kW)", device: "sic", values: { vdc: "400", irms: "436", fsw: "10", m: "0.9", pf: "0.9", rds: "3", vce: "0.8", rce: "2", vf: "0.9", rd: "1.2", eon: "4.5", eoff: "3.5", err: "2.5", vref: "400", iref: "300", rjc: "0.08", rcs: "0.03", rsa: "0.012", ta: "40" } },
+  { id: "p800", label: "800V SiC High-Power (250 kW)", device: "sic", values: { vdc: "800", irms: "345", fsw: "12", m: "0.95", pf: "0.9", rds: "4", vce: "0.9", rce: "2.5", vf: "1", rd: "1.5", eon: "6", eoff: "4.5", err: "3", vref: "800", iref: "300", rjc: "0.09", rcs: "0.03", rsa: "0.014", ta: "40" } },
+  { id: "p48", label: "48V Light EV / E-Bike (5 kW)", device: "sic", values: { vdc: "48", irms: "115", fsw: "20", m: "0.9", pf: "0.95", rds: "1.5", vce: "0.7", rce: "3", vf: "0.7", rd: "2", eon: "0.25", eoff: "0.15", err: "0.05", vref: "48", iref: "100", rjc: "0.6", rcs: "0.3", rsa: "0.35", ta: "40" } }
+];
+function specOf(fields, k) { for (var i = 0; i < fields.length; i++) if (fields[i].key === k) return fields[i]; return null; }
+function invFrom(st) {
+  var o = {};
+  INV_FIELDS.forEach(function (f) { o[f.key] = parseNum(st[f.key] == null ? "" : st[f.key], f.fallback, f.min, f.max); });
+  o.device = st.device === "igbt" ? "igbt" : "sic";
+  return o;
+}
+function inverterCalc(p, fswKHz) {
+  var ipk = Math.SQRT2 * p.irms;
+  var fsw = fswKHz * 1000;
+  var condSw = 0, swSw = 0, condT = 0, condD = 0, swT = 0, swD = 0;
+  if (p.device === "sic") {
+    condSw = (p.rds / 1000) * p.irms * p.irms / 2;
+    var iAvgAbs = (2 / Math.PI) * ipk;
+    swSw = fsw * ((p.eon + p.eoff) / 1000) * (p.vdc / p.vref) * (iAvgAbs / p.iref);
+    condT = condSw; swT = swSw;
+  } else {
+    var iAvgT = ipk * (1 / (2 * Math.PI) + (p.m * p.pf) / 8);
+    var iRmsT2 = ipk * ipk * (1 / 8 + (p.m * p.pf) / (3 * Math.PI));
+    var iAvgD = ipk * (1 / (2 * Math.PI) - (p.m * p.pf) / 8);
+    var iRmsD2 = ipk * ipk * (1 / 8 - (p.m * p.pf) / (3 * Math.PI));
+    condT = p.vce * Math.max(0, iAvgT) + (p.rce / 1000) * Math.max(0, iRmsT2);
+    condD = p.vf * Math.max(0, iAvgD) + (p.rd / 1000) * Math.max(0, iRmsD2);
+    var iAvgHalf = ipk / Math.PI;
+    swT = fsw * ((p.eon + p.eoff) / 1000) * (p.vdc / p.vref) * (iAvgHalf / p.iref);
+    swD = fsw * (p.err / 1000) * (p.vdc / p.vref) * (iAvgHalf / p.iref);
+    condSw = condT + condD;
+    swSw = swT + swD;
+  }
+  var condTotal = 6 * condSw, swTotal = 6 * swSw, loss = condTotal + swTotal;
+  var vphRms = (p.m * p.vdc) / (2 * Math.SQRT2);
+  var pout = 3 * vphRms * p.irms * p.pf;
+  var eff = pout > 0 ? (pout / (pout + loss)) * 100 : NaN;
+  var pPos = condSw + swSw;
+  var ts = p.ta + loss * p.rsa;
+  var tc = ts + pPos * p.rcs;
+  var tj = tc + pPos * p.rjc;
+  return { ipk: ipk, condSw: condSw, swSw: swSw, condT: condT, condD: condD, swT: swT, swD: swD, condTotal: condTotal, swTotal: swTotal, loss: loss, pout: pout, eff: eff, ts: ts, tc: tc, tj: tj, pPos: pPos };
+}
+function thermalBadge(tj) {
+  if (tj < 125) return { label: "Safe · T_j < 125 °C", cls: "ok" };
+  if (tj <= 150) return { label: "Caution · 125–150 °C", cls: "warn" };
+  return { label: "Over-temperature · T_j > 150 °C", cls: "bad" };
+}
+
+// ---------- DC link ----------
+var DC_FIELDS = [
+  { key: "irms", label: "RMS phase current I_rms", unit: "A", min: 1, max: 1200, step: 1, fallback: 300 },
+  { key: "m", label: "Modulation index M", unit: "", min: 0.1, max: 1.15, step: 0.01, fallback: 0.9 },
+  { key: "pf", label: "Power factor cos φ", unit: "", min: 0.5, max: 1, step: 0.01, fallback: 0.9 },
+  { key: "fsw", label: "Switching frequency f_sw", unit: "kHz", min: 1, max: 100, step: 0.5, fallback: 10 },
+  { key: "vdc", label: "DC bus voltage V_dc", unit: "V", min: 12, max: 1500, step: 1, fallback: 400 },
+  { key: "ripple", label: "Allowable peak-to-peak ripple", unit: "% of V_dc", min: 0.1, max: 20, step: 0.1, fallback: 2 },
+  { key: "esr", label: "Capacitor ESR", unit: "mΩ", min: 0, max: 500, step: 0.1, fallback: 1.5 }
+];
+var DC_DEFAULT = { irms: "300", m: "0.9", pf: "0.9", fsw: "10", vdc: "400", ripple: "2", esr: "1.5" };
+function dcRippleRatio(m, pf) {
+  var rad = 2 * m * (Math.sqrt(3) / (4 * Math.PI) + pf * pf * (Math.sqrt(3) / Math.PI - (9 * m) / 16));
+  return Math.sqrt(Math.max(0, rad));
+}
+function dcCalc(st) {
+  function g(k) { var f = specOf(DC_FIELDS, k); return parseNum(st[k] == null ? "" : st[k], f.fallback, f.min, f.max); }
+  var irms = g("irms"), m = g("m"), pf = g("pf"), fsw = g("fsw") * 1000, vdc = g("vdc"), ripple = g("ripple"), esr = g("esr") / 1000;
+  var ratio = dcRippleRatio(m, pf);
+  var ic = irms * ratio;
+  var idc = ((3 * Math.SQRT2) / 4) * m * irms * pf;
+  var dv = (ripple / 100) * vdc;
+  var cmin = idc / (2 * fsw * dv);
+  var pesr = ic * ic * esr;
+  return { irms: irms, m: m, pf: pf, fsw: fsw, vdc: vdc, ripple: ripple, esr: esr, ratio: ratio, ic: ic, idc: idc, dv: dv, cminUf: cmin * 1e6, pesr: pesr };
+}
+
+// ---------- EV ----------
+var EV_FIELDS = [
+  { key: "mass", label: "Vehicle mass", unit: "kg", min: 20, max: 5000, step: 5, fallback: 1600 },
+  { key: "cd", label: "Drag coefficient C_d", unit: "", min: 0.1, max: 1.5, step: 0.01, fallback: 0.28 },
+  { key: "area", label: "Frontal area A", unit: "m²", min: 0.2, max: 6, step: 0.05, fallback: 2.2 },
+  { key: "crr", label: "Rolling resistance C_rr", unit: "", min: 0.003, max: 0.05, step: 0.001, fallback: 0.01 },
+  { key: "grade", label: "Road grade", unit: "%", min: -30, max: 30, step: 0.5, fallback: 0 },
+  { key: "speed", label: "Cruising speed", unit: "km/h", min: 5, max: 200, step: 1, fallback: 80 },
+  { key: "radius", label: "Wheel radius", unit: "m", min: 0.1, max: 0.6, step: 0.005, fallback: 0.32 },
+  { key: "gear", label: "Gear ratio", unit: "", min: 1, max: 20, step: 0.1, fallback: 9 },
+  { key: "eff", label: "Drivetrain + motor + inverter efficiency", unit: "%", min: 50, max: 99, step: 0.5, fallback: 88 },
+  { key: "batt", label: "Usable battery pack", unit: "kWh", min: 0.5, max: 200, step: 0.5, fallback: 50 }
+];
+var EV_PRESETS = [
+  { id: "compact", label: "Compact EV (1,600 kg)", values: { mass: "1600", cd: "0.28", area: "2.2", crr: "0.010", grade: "0", speed: "80", radius: "0.32", gear: "9", eff: "88", batt: "50" } },
+  { id: "sedan", label: "Performance EV Sedan (2,100 kg)", values: { mass: "2100", cd: "0.23", area: "2.35", crr: "0.009", grade: "0", speed: "100", radius: "0.35", gear: "9.2", eff: "90", batt: "80" } },
+  { id: "two", label: "Electric Two-Wheeler (180 kg)", values: { mass: "180", cd: "0.65", area: "0.6", crr: "0.015", grade: "0", speed: "45", radius: "0.24", gear: "7", eff: "82", batt: "3" } }
+];
+function evCalc(st, speedKmh) {
+  function g(k) { var f = specOf(EV_FIELDS, k); return parseNum(st[k] == null ? "" : st[k], f.fallback, f.min, f.max); }
+  var mass = g("mass"), cd = g("cd"), area = g("area"), crr = g("crr"), grade = g("grade");
+  var speed = speedKmh == null ? g("speed") : speedKmh;
+  var radius = g("radius"), gear = g("gear"), eff = g("eff") / 100, batt = g("batt");
+  var v = speed / 3.6;
+  var theta = Math.atan(grade / 100);
+  var fa = 0.5 * RHO * cd * area * v * v;
+  var fr = crr * mass * G * Math.cos(theta);
+  var fg = mass * G * Math.sin(theta);
+  var ft = fa + fr + fg;
+  var tw = ft * radius, tm = tw / gear;
+  var rpm = ((v / radius) * gear * 60) / (2 * Math.PI);
+  var pWheel = ft * v;
+  var pDc = pWheel >= 0 ? pWheel / eff : pWheel * eff;
+  var whkm = speed > 0 ? pDc / speed : NaN;
+  var range = whkm > 0 ? (batt * 1000) / whkm : NaN;
+  return { mass: mass, cd: cd, area: area, crr: crr, grade: grade, speed: speed, radius: radius, gear: gear, eff: eff, batt: batt, v: v, theta: theta, fa: fa, fr: fr, fg: fg, ft: ft, tw: tw, tm: tm, rpm: rpm, pWheel: pWheel, pDc: pDc, whkm: whkm, range: range };
+}
+
+// ---------- charts ----------
+function dualAxisChart(o) {
+  var W = 640, H = 320, L = 62, R = 62, T = 22, B = 46;
+  var xs = o.xs, x0 = xs[0], x1 = xs[xs.length - 1];
+  var lv = [], rv = [];
+  o.series.forEach(function (s) { s.values.forEach(function (v) { if (isFinite(v)) (s.axis === "left" ? lv : rv).push(v); }); });
+  var lMin = Math.min.apply(null, [0].concat(lv)), lMax = niceCeil(Math.max.apply(null, [1e-9].concat(lv)));
+  var rMin = Math.min.apply(null, [0].concat(rv)), rMax = niceCeil(Math.max.apply(null, [1e-9].concat(rv)));
+  if (!rv.length) rMax = 1;
+  if (!lv.length) lMax = 1;
+  function sx(x) { return L + ((x - x0) / (x1 - x0 || 1)) * (W - L - R); }
+  function syL(v) { return T + (1 - (v - lMin) / (lMax - lMin || 1)) * (H - T - B); }
+  function syR(v) { return T + (1 - (v - rMin) / (rMax - rMin || 1)) * (H - T - B); }
+  var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.leftName + " and " + o.rightName + " versus " + o.xName) + '">';
+  [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
+    var y = T + (1 - f) * (H - T - B);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e1e7ee"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#5b6b7a">' + fmt(lMin + f * (lMax - lMin), Math.abs(lMax) < 10 ? 1 : 0) + '</text>';
+    if (rv.length) s += '<text x="' + (W - R + 8) + '" y="' + (y + 4) + '" text-anchor="start" font-size="11" fill="#5b6b7a">' + fmt(rMin + f * (rMax - rMin), Math.abs(rMax) < 10 ? 1 : 0) + '</text>';
+  });
+  [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(function (f) {
+    var x = x0 + f * (x1 - x0);
+    s += '<text x="' + sx(x) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#5b6b7a">' + fmt(x, x % 1 === 0 ? 0 : 2) + '</text>';
+  });
+  s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="#14202b">' + esc(o.xName) + '</text>';
+  s += '<text x="' + L + '" y="14" font-size="12" fill="#14202b">' + esc(o.leftName) + '</text>';
+  if (rv.length) s += '<text x="' + (W - R) + '" y="14" text-anchor="end" font-size="12" fill="#14202b">' + esc(o.rightName) + '</text>';
+  if (o.markerX !== undefined && o.markerX >= x0 && o.markerX <= x1) {
+    s += '<line x1="' + sx(o.markerX) + '" x2="' + sx(o.markerX) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#8a97a5" stroke-dasharray="3 3"/>';
+  }
+  o.series.forEach(function (se, i) {
+    var sy = se.axis === "left" ? syL : syR, d = "", pen = false;
+    se.values.forEach(function (v, k) {
+      if (!isFinite(v)) { pen = false; return; }
+      d += (pen ? "L" : "M") + sx(xs[k]).toFixed(1) + " " + sy(v).toFixed(1) + " ";
+      pen = true;
+    });
+    s += '<path d="' + d + '" fill="none" stroke="' + COLORS[i % COLORS.length] + '" stroke-width="2.2" stroke-linejoin="round"/>';
+  });
+  s += "</svg>";
+  var lg = '<div class="legend">' + o.series.map(function (se, i) { return '<span><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(se.name) + " (" + se.axis + ")</span>"; }).join("") + "</div>";
+  return lg + s;
+}
+function multiLineChart(o) {
+  var W = 640, H = 320, L = 62, R = 20, T = 22, B = 46;
+  var xs = o.xs, x0 = xs[0], x1 = xs[xs.length - 1];
+  var all = [];
+  o.series.forEach(function (s) { s.values.forEach(function (v) { if (isFinite(v)) all.push(v); }); });
+  var yMax = niceCeil(Math.max.apply(null, [1e-9].concat(all)));
+  function sx(x) { return L + ((x - x0) / (x1 - x0 || 1)) * (W - L - R); }
+  function sy(v) { return T + (1 - v / yMax) * (H - T - B); }
+  var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.yName + " versus " + o.xName) + '">';
+  [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
+    var y = T + (1 - f) * (H - T - B);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e1e7ee"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#5b6b7a">' + fmt(f * yMax, yMax < 10 ? 1 : 0) + '</text>';
+  });
+  [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(function (f) {
+    var x = x0 + f * (x1 - x0);
+    s += '<text x="' + sx(x) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#5b6b7a">' + x.toFixed(2) + '</text>';
+  });
+  s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="#14202b">' + esc(o.xName) + '</text>';
+  s += '<text x="' + L + '" y="14" font-size="12" fill="#14202b">' + esc(o.yName) + '</text>';
+  o.series.forEach(function (se, i) {
+    var d = se.values.map(function (v, k) { return (k === 0 ? "M" : "L") + sx(xs[k]).toFixed(1) + " " + sy(v).toFixed(1); }).join(" ");
+    s += '<path d="' + d + '" fill="none" stroke="' + COLORS[i % COLORS.length] + '" stroke-width="2.2"/>';
+  });
+  s += "</svg>";
+  var lg = '<div class="legend">' + o.series.map(function (se, i) { return '<span><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(se.name) + "</span>"; }).join("") + "</div>";
+  return lg + s;
+}
+function stackedBars(labels, series) {
+  var W = 640, H = 320, L = 62, R = 20, T = 22, B = 56;
+  var totals = labels.map(function (_, k) { return series.reduce(function (a, s) { return a + Math.max(0, s.values[k]); }, 0); });
+  var yMax = niceCeil(Math.max.apply(null, [1e-9].concat(totals)));
+  var iw = (W - L - R) / labels.length;
+  function sy(v) { return T + (1 - v / yMax) * (H - T - B); }
+  var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Stacked conduction and switching loss versus switching frequency">';
+  [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
+    var y = T + (1 - f) * (H - T - B);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#e1e7ee"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#5b6b7a">' + fmt(f * yMax, 0) + '</text>';
+  });
+  labels.forEach(function (lb, k) {
+    var base = 0;
+    series.forEach(function (se, i) {
+      var v = Math.max(0, se.values[k]);
+      var y1 = sy(base + v), y0 = sy(base);
+      s += '<rect x="' + (L + k * iw + iw * 0.2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + (iw * 0.6).toFixed(1) + '" height="' + Math.max(0, y0 - y1).toFixed(1) + '" fill="' + COLORS[i % COLORS.length] + '"><title>' + esc(lb + " · " + se.name + ": " + se.values[k] + " W") + '</title></rect>';
+      base += v;
+    });
+    s += '<text x="' + (L + k * iw + iw / 2).toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" fill="#5b6b7a">' + esc(lb) + '</text>';
+  });
+  s += '<text x="' + L + '" y="14" font-size="12" fill="#14202b">Loss (W)</text></svg>';
+  var lg = '<div class="legend">' + series.map(function (se, i) { return '<span><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + esc(se.name) + "</span>"; }).join("") + "</div>";
+  return lg + s;
+}
+
+// ---------- UI ----------
+var state = {
+  tab: "inverter",
+  inv: Object.assign({}, INV_PRESETS[0].values, { device: "sic" }),
+  invPreset: "p400",
+  dc: Object.assign({}, DC_DEFAULT),
+  ev: Object.assign({}, EV_PRESETS[0].values),
+  evPreset: "compact"
+};
+function $(id) { return document.getElementById(id); }
+function assign(a, b) { var o = {}; for (var k in a) o[k] = a[k]; for (var j in b) o[j] = b[j]; return o; }
+
+function fieldHtml(group, spec, value) {
+  var n = parseNum(value, spec.fallback, spec.min, spec.max);
+  return '<label class="f">' + esc(spec.label + (spec.unit ? " (" + spec.unit + ")" : "")) +
+    '<span class="row"><input type="number" data-g="' + group + '" data-k="' + spec.key + '" value="' + esc(value) + '" step="' + spec.step + '">' +
+    '<input type="range" aria-label="' + esc(spec.label) + '" data-g="' + group + '" data-k="' + spec.key + '" min="' + spec.min + '" max="' + spec.max + '" step="' + spec.step + '" value="' + n + '"></span></label>';
+}
+function buildInvFields() {
+  var ip = invFrom(state.inv);
+  var keys = ip.device === "sic"
+    ? ["vdc", "irms", "fsw", "m", "pf", "rds", "eon", "eoff", "vref", "iref", "rjc", "rcs", "rsa", "ta"]
+    : ["vdc", "irms", "fsw", "m", "pf", "vce", "rce", "vf", "rd", "eon", "eoff", "err", "vref", "iref", "rjc", "rcs", "rsa", "ta"];
+  $("invFields").innerHTML = keys.map(function (k) { return fieldHtml("inv", specOf(INV_FIELDS, k), state.inv[k] == null ? "" : state.inv[k]); }).join("");
+  $("invDevice").value = ip.device;
+}
+function buildFields(group, fields, st, id) {
+  $(id).innerHTML = fields.map(function (f) { return fieldHtml(group, f, st[f.key] == null ? "" : st[f.key]); }).join("");
+}
+function presetButtons(id, presets, current) {
+  var html = presets.map(function (p) { return '<button data-p="' + p.id + '"' + (current === p.id ? ' class="on"' : "") + ">" + esc(p.label) + "</button>"; }).join("");
+  if (current === "custom") html += '<button data-p="custom" class="on">Custom</button>';
+  $(id).innerHTML = html;
+}
+function tableHtml(rows) {
+  return '<thead><tr><th>Quantity</th><th class="num">Value</th></tr></thead><tbody>' + rows.map(function (r) { return "<tr><td>" + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody>";
+}
+
+function compute() {
+  var ip = invFrom(state.inv);
+  var ir = inverterCalc(ip, ip.fsw);
+  var badge = thermalBadge(ir.tj);
+  var dcr = dcCalc(state.dc);
+  var evr = evCalc(state.ev);
+  return { ip: ip, ir: ir, badge: badge, dcr: dcr, evr: evr };
+}
+
+function summaryText(c) {
+  var ip = c.ip, ir = c.ir, dcr = c.dcr, evr = c.evr;
+  var L = [];
+  L.push("# VoltCraft Lab — Design Summary", "");
+  L.push("## 1. 3-Phase Inverter Loss & Thermal (" + (ip.device === "sic" ? "SiC MOSFET" : "IGBT + diode") + ")");
+  L.push("- V_dc = " + fmt(ip.vdc, 0) + " V, I_rms = " + fmt(ip.irms, 1) + " A, f_sw = " + fmt(ip.fsw, 1) + " kHz, M = " + fmt(ip.m, 2) + ", cos φ = " + fmt(ip.pf, 2));
+  L.push("- Output power = " + fmt(ir.pout / 1000, 2) + " kW");
+  L.push("- Conduction loss per switch position = " + fmt(ir.condSw, 1) + " W; total (6) = " + fmt(ir.condTotal, 1) + " W");
+  L.push("- Switching loss per switch position = " + fmt(ir.swSw, 1) + " W; total (6) = " + fmt(ir.swTotal, 1) + " W");
+  L.push("- Total inverter loss = " + fmt(ir.loss, 1) + " W");
+  L.push("- Estimated efficiency = " + (isFinite(ir.eff) ? fmt(ir.eff, 2) + " %" : "n/a (non-positive output power)"));
+  L.push("- Heatsink T_s = " + fmt(ir.ts, 1) + " °C, case T_c = " + fmt(ir.tc, 1) + " °C, junction T_j = " + fmt(ir.tj, 1) + " °C (" + c.badge.label + ")", "");
+  L.push("## 2. DC-Link Capacitor Sizing & RMS Ripple");
+  L.push("- I_rms = " + fmt(dcr.irms, 1) + " A, M = " + fmt(dcr.m, 2) + ", cos φ = " + fmt(dcr.pf, 2) + ", f_sw = " + fmt(dcr.fsw / 1000, 1) + " kHz, V_dc = " + fmt(dcr.vdc, 0) + " V");
+  L.push("- DC-link RMS ripple current I_c,rms = " + fmt(dcr.ic, 1) + " A (ratio " + fmt(dcr.ratio, 3) + ")");
+  L.push("- Average DC current I_dc = " + fmt(dcr.idc, 1) + " A");
+  L.push("- Allowable ripple = " + fmt(dcr.ripple, 2) + " % = " + fmt(dcr.dv, 2) + " V peak-to-peak");
+  L.push("- Minimum capacitance C_min = " + fmt(dcr.cminUf, 1) + " µF");
+  L.push("- Capacitor ESR loss = " + fmt(dcr.pesr, 2) + " W", "");
+  L.push("## 3. EV Motor Drive Power, Torque & Range");
+  L.push("- Mass = " + fmt(evr.mass, 0) + " kg, C_d = " + fmt(evr.cd, 2) + ", A = " + fmt(evr.area, 2) + " m², C_rr = " + fmt(evr.crr, 3) + ", grade = " + fmt(evr.grade, 1) + " %, speed = " + fmt(evr.speed, 0) + " km/h");
+  L.push("- Aero drag = " + fmt(evr.fa, 1) + " N, rolling = " + fmt(evr.fr, 1) + " N, grade = " + fmt(evr.fg, 1) + " N, tractive = " + fmt(evr.ft, 1) + " N");
+  L.push("- Wheel torque = " + fmt(evr.tw, 1) + " N·m, motor torque = " + fmt(evr.tm, 2) + " N·m, motor speed = " + fmt(evr.rpm, 0) + " rpm");
+  L.push("- Wheel mechanical power = " + fmt(evr.pWheel / 1000, 2) + " kW, DC bus power = " + fmt(evr.pDc / 1000, 2) + " kW");
+  L.push("- Consumption = " + fmt(evr.whkm, 1) + " Wh/km, steady-speed range = " + (isFinite(evr.range) ? fmt(evr.range, 0) + " km" : "n/a (regenerating or zero net power)"), "");
+  L.push("First-order textbook estimates. Verify against device datasheets and measurements before design release.");
+  return L.join("\n");
+}
+
+function render() {
+  var c = compute(), ip = c.ip, ir = c.ir, dcr = c.dcr, evr = c.evr;
+  ["inverter", "dclink", "ev"].forEach(function (t) { $("tab-" + t).hidden = state.tab !== t; });
+  Array.prototype.forEach.call($("tabs").querySelectorAll("button"), function (b) { b.className = b.getAttribute("data-tab") === state.tab ? "on" : ""; });
+  presetButtons("invPresets", INV_PRESETS, state.invPreset);
+  presetButtons("evPresets", EV_PRESETS, state.evPreset);
+
+  $("invBadge").textContent = c.badge.label;
+  $("invBadge").className = "badge " + c.badge.cls;
+  var rows = [
+    ["Peak phase current Î = √2 · I_rms", fmt(ir.ipk, 1) + " A"],
+    ["Three-phase output power", fmt(ir.pout / 1000, 2) + " kW"],
+    ["Conduction loss per switch position", fmt(ir.condSw, 1) + " W"],
+    ["Conduction loss, 6 switch positions", fmt(ir.condTotal, 1) + " W"],
+    ["Switching loss per switch position", fmt(ir.swSw, 1) + " W"],
+    ["Switching loss, 6 switch positions", fmt(ir.swTotal, 1) + " W"]
+  ];
+  if (ip.device === "igbt") {
+    rows.push(["IGBT conduction / diode conduction, per position", fmt(ir.condT, 1) + " W / " + fmt(ir.condD, 1) + " W"]);
+    rows.push(["IGBT switching / diode recovery, per position", fmt(ir.swT, 1) + " W / " + fmt(ir.swD, 1) + " W"]);
+  }
+  rows.push(["Total inverter loss", fmt(ir.loss, 1) + " W"]);
+  rows.push(["Estimated inverter efficiency", isFinite(ir.eff) ? fmt(ir.eff, 2) + " %" : "n/a"]);
+  rows.push(["Heatsink temperature T_s", fmt(ir.ts, 1) + " °C"]);
+  rows.push(["Case temperature T_c", fmt(ir.tc, 1) + " °C"]);
+  rows.push(["Junction temperature T_j", fmt(ir.tj, 1) + " °C"]);
+  rows.push(["Margin to 150 °C", fmt(150 - ir.tj, 1) + " °C"]);
+  $("invResults").innerHTML = tableHtml(rows);
+  $("invPfNote").textContent = ip.pf <= 0 ? "Power factor is zero or negative, so motoring output power and efficiency are not reported. Losses are still computed from the current." : "";
+
+  var sweep = [];
+  for (var f = 5; f <= 50; f += 1) sweep.push({ f: f, r: inverterCalc(ip, f) });
+  var bars = sweep.filter(function (x) { return x.f % 5 === 0; });
+  $("invBars").innerHTML = stackedBars(bars.map(function (x) { return x.f + " kHz"; }), [
+    { name: "Conduction", values: bars.map(function (x) { return Math.round(x.r.condTotal); }) },
+    { name: "Switching", values: bars.map(function (x) { return Math.round(x.r.swTotal); }) }
+  ]);
+  $("invDual").innerHTML = dualAxisChart({
+    xs: sweep.map(function (x) { return x.f; }),
+    xName: "Switching frequency (kHz)", leftName: "Junction temperature T_j (°C)", rightName: "Efficiency (%)",
+    markerX: ip.fsw,
+    series: [
+      { name: "T_j", values: sweep.map(function (x) { return x.r.tj; }), axis: "left" },
+      { name: "Efficiency", values: sweep.map(function (x) { return x.r.eff; }), axis: "right" }
+    ]
+  });
+
+  $("dcResults").innerHTML = tableHtml([
+    ["Ripple-to-phase current ratio I_c,rms / I_rms", fmt(dcr.ratio, 3)],
+    ["DC-link RMS ripple current I_c,rms", fmt(dcr.ic, 1) + " A"],
+    ["Average DC supply current I_dc", fmt(dcr.idc, 1) + " A"],
+    ["Allowable peak-to-peak ripple ΔV", fmt(dcr.dv, 2) + " V"],
+    ["Minimum capacitance C_min", fmt(dcr.cminUf, 1) + " µF"],
+    ["Capacitor ESR loss", fmt(dcr.pesr, 2) + " W"]
+  ]);
+  var ms = [];
+  for (var m = 0.1; m <= 1.1501; m += 0.025) ms.push(Math.round(m * 1000) / 1000);
+  $("dcChart").innerHTML = multiLineChart({
+    xs: ms, xName: "Modulation index M", yName: "DC-link RMS ripple current (A)",
+    series: [0.7, 0.85, 0.95].map(function (pf) { return { name: "cos φ = " + pf.toFixed(2), values: ms.map(function (mm) { return dcr.irms * dcRippleRatio(mm, pf); }) }; })
+  });
+
+  $("evResults").innerHTML = tableHtml([
+    ["Road angle θ = atan(grade/100)", fmt((evr.theta * 180) / Math.PI, 2) + " °"],
+    ["Aerodynamic drag force", fmt(evr.fa, 1) + " N"],
+    ["Rolling resistance force", fmt(evr.fr, 1) + " N"],
+    ["Grade force", fmt(evr.fg, 1) + " N"],
+    ["Total tractive force", fmt(evr.ft, 1) + " N"],
+    ["Wheel torque", fmt(evr.tw, 1) + " N·m"],
+    ["Motor shaft torque (ideal gear)", fmt(evr.tm, 2) + " N·m"],
+    ["Motor speed", fmt(evr.rpm, 0) + " rpm"],
+    ["Wheel mechanical power", fmt(evr.pWheel / 1000, 2) + " kW"],
+    ["DC bus electrical power", fmt(evr.pDc / 1000, 2) + " kW"],
+    ["Energy consumption", fmt(evr.whkm, 1) + " Wh/km"],
+    ["Steady-speed range", isFinite(evr.range) ? fmt(evr.range, 0) + " km" : "n/a — regenerating"]
+  ]);
+  var vs = [];
+  for (var v = 20; v <= 160; v += 5) vs.push(v);
+  var vr = vs.map(function (x) { return evCalc(state.ev, x); });
+  $("evChart").innerHTML = dualAxisChart({
+    xs: vs, xName: "Vehicle speed (km/h)", leftName: "DC bus power (kW)", rightName: "Consumption (Wh/km)",
+    markerX: evr.speed,
+    series: [
+      { name: "DC bus power", values: vr.map(function (r) { return r.pDc / 1000; }), axis: "left" },
+      { name: "Consumption", values: vr.map(function (r) { return r.whkm; }), axis: "right" }
+    ]
+  });
+  $("summary").textContent = summaryText(c);
+}
+
+function copyText(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+  } else done(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+function init() {
+  buildInvFields();
+  buildFields("dc", DC_FIELDS, state.dc, "dcFields");
+  buildFields("ev", EV_FIELDS, state.ev, "evFields");
+  render();
+
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.tab = b.getAttribute("data-tab"); render();
+  });
+  $("invPresets").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var p = INV_PRESETS.filter(function (x) { return x.id === b.getAttribute("data-p"); })[0];
+    if (!p) return;
+    state.inv = assign(p.values, { device: p.device }); state.invPreset = p.id;
+    buildInvFields(); render();
+  });
+  $("evPresets").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var p = EV_PRESETS.filter(function (x) { return x.id === b.getAttribute("data-p"); })[0];
+    if (!p) return;
+    state.ev = assign(p.values, {}); state.evPreset = p.id;
+    buildFields("ev", EV_FIELDS, state.ev, "evFields"); render();
+  });
+  $("invDevice").addEventListener("change", function (e) {
+    state.inv.device = e.target.value; buildInvFields(); render();
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var g = t.getAttribute("data-g"), k = t.getAttribute("data-k");
+    if (!g || !k) return;
+    state[g][k] = t.value;
+    if (g === "inv") state.invPreset = "custom";
+    if (g === "ev") state.evPreset = "custom";
+    var sib = t.parentNode.querySelectorAll("input");
+    Array.prototype.forEach.call(sib, function (o) { if (o !== t) { if (o.type === "range") { var f = specOf(g === "inv" ? INV_FIELDS : g === "dc" ? DC_FIELDS : EV_FIELDS, k); o.value = parseNum(t.value, f.fallback, f.min, f.max); } else o.value = t.value; } });
+    render();
+  });
+  $("copySummary").addEventListener("click", function () {
+    copyText($("summary").textContent, function (ok) {
+      $("copiedMsg").textContent = ok ? "Copied to clipboard." : "Clipboard unavailable here — select the summary text below and copy it.";
+    });
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+if (typeof module !== "undefined" && module.exports) module.exports = { inverterCalc: inverterCalc, invFrom: invFrom, dcCalc: dcCalc, dcRippleRatio: dcRippleRatio, evCalc: evCalc, INV_PRESETS: INV_PRESETS, EV_PRESETS: EV_PRESETS, DC_DEFAULT: DC_DEFAULT, summaryText: summaryText, thermalBadge: thermalBadge };
+})();
+</script>
+</body>
+</html>

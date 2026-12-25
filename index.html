@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tools Suite — VoltCraft Lab, AdSpark Studio, GhatScore</title>
+<meta name="description" content="Three free browser tools: power electronics and EV design calculators, a small-business ad and reel script generator, and a Malabar and Wayanad hill land explorer.">
+<style>:root{--bg:#f5f7fa;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#e1e7ee;--accent:#0f6e6b;--accent-ink:#fff;--ok:#1b7f4b;--warn:#a86400;--bad:#b3261e;--c0:#0f6e6b;--c1:#c45c26;--c2:#3b5bdb;--c3:#8a4fbf;--c4:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent)}
+.nav{position:sticky;top:0;z-index:10;background:#0f1c2b;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 18px}
+.nav .brand{font-weight:700;color:#fff;text-decoration:none;margin-right:auto}
+.nav a.lnk{color:#cfd8e3;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:14px}
+.nav a.lnk:hover,.nav a.lnk.active{background:#1f3247;color:#fff}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.caption{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label.f{display:block;font-size:13px;color:var(--muted)}
+label.f .row{display:flex;gap:8px;align-items:center;margin-top:4px}
+input[type=number],input[type=text],input[type=search],select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #c9d3dd;border-radius:8px;padding:7px 9px;width:100%}
+input[type=number]{flex:1 1 80px;min-width:70px}
+input[type=range]{flex:2 1 100px;min-width:80px;accent-color:var(--accent)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:#eef2f6;border-radius:10px;padding:4px;margin:0 8px 10px 0}
+.seg button,.btn{font:inherit;font-size:14px;border:1px solid transparent;border-radius:8px;padding:6px 12px;cursor:pointer;background:transparent;color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.btn{border-color:#c9d3dd;background:#fff}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.badge.ok{background:#e3f5ea;color:var(--ok)}.badge.warn{background:#fff3dc;color:var(--warn)}.badge.bad{background:#fbe5e3;color:var(--bad)}.badge.neutral{background:#eef2f6;color:var(--muted)}
+pre{background:#f3f6f9;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px;max-height:460px;overflow:auto;margin:0}
+details{border-top:1px solid var(--line);padding-top:8px}summary{cursor:pointer;font-weight:600}
+.callout{border-left:4px solid var(--accent);background:#eef6f5;padding:10px 14px;border-radius:8px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:#fff8ea}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6f9;border-radius:6px;padding:6px 10px;margin:6px 0;overflow-x:auto;font-size:13px}
+.metrics{display:flex;gap:18px;flex-wrap:wrap}.metric .v{font-size:24px;font-weight:700}.metric .l{font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:6px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg.chart{width:100%;height:auto;display:block}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hub .card{display:flex;flex-direction:column;margin:0}.hub .card p{flex:1}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.pill{font-size:12px;color:var(--muted)}
+.row-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}.row-item .n{font-weight:700;min-width:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="./index.html">AI Tools Suite</a>
+<a class="lnk active" href="./index.html">Home</a>
+<a class="lnk" href="./voltcraft/">VoltCraft Lab</a>
+<a class="lnk" href="./adspark/">AdSpark Studio</a>
+<a class="lnk" href="./ghatscore/">GhatScore</a>
+</nav>
+<main>
+<h1>AI Tools Suite</h1>
+<p class="lead">Three working prototypes that run entirely in your browser. Nothing you type is saved or sent anywhere.</p>
+<div class="hub">
+  <div class="card">
+    <h2>VoltCraft Lab</h2>
+    <p>Power electronics and EV design calculators: three-phase inverter losses and junction temperature for SiC MOSFETs and IGBTs, DC-link capacitor sizing and RMS ripple current, and EV drive power, torque and steady-speed range.</p>
+    <p class="pill">Textbook first-order models · inline charts · copyable design summary</p>
+    <p><a class="btn primary" href="./voltcraft/">Open VoltCraft Lab</a></p>
+  </div>
+  <div class="card">
+    <h2>AdSpark Studio</h2>
+    <p>Small-business ad, reel and listing generator: a 30-second reel script, Meta and Google ad copy with 30-character headline checks, a WhatsApp or marketplace listing, and hashtags with suggested posting windows.</p>
+    <p class="pill">Template-based, no AI API · four sample businesses · India and global</p>
+    <p><a class="btn primary" href="./adspark/">Open AdSpark Studio</a></p>
+  </div>
+  <div class="card">
+    <h2>GhatScore</h2>
+    <p>Malabar and Wayanad hill land and safety explorer: 13 hill-land pockets around Areekode ranked by indicative price range, road distance, terrain and recorded safety notes, with the cents a chosen budget could buy.</p>
+    <p class="pill">Indicative locality ranges, not listings · due-diligence checklist</p>
+    <p><a class="btn primary" href="./ghatscore/">Open GhatScore</a></p>
+  </div>
+</div>
+<div class="callout">Prototypes for evaluation. Calculator results are first-order estimates, generated copy should be reviewed before publishing, and land figures are indicative locality ranges to verify on site.</div>
+</main>
+<footer>AI Tools Suite · free static prototypes</footer>
+</body>
+</html>
