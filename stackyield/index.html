@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackYield — Solopreneur Revenue &amp; Stack Simulator | ArcZero</title>
+<meta name="description" content="Free interactive scenario simulator: compare a lean matched software stack with a bloated stack, see 12-month projected net profit and fee drag, and export a 30-day launch plan.">
+<style>
+:root{--bg:#05080f;--panel:#0b1220;--panel2:#0f1a2e;--line:#1c2c47;--ink:#e6f1ff;--muted:#8aa0bd;--cyan:#22d3ee;--lime:#a3e635;--amber:#fbbf24;--rose:#fb7185;--violet:#a78bfa}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.5;background:
+radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.13),transparent 60%),
+radial-gradient(700px 400px at -10% 30%,rgba(167,139,250,.10),transparent 60%),
+linear-gradient(rgba(34,211,238,.035) 1px,transparent 1px) 0 0/100% 32px,
+linear-gradient(90deg,rgba(34,211,238,.035) 1px,transparent 1px) 0 0/32px 100%,
+var(--bg)}
+a{color:var(--cyan)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nav{position:sticky;top:0;z-index:10;background:rgba(5,8,15,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 18px}
+.nav .brand{font-weight:700;color:#fff;text-decoration:none;margin-right:auto;letter-spacing:.02em}
+.nav .brand span{color:var(--cyan)}
+.nav a.lnk{color:#b9c8dc;text-decoration:none;padding:4px 8px;border-radius:6px;font-size:14px}
+.nav a.lnk:hover,.nav a.lnk.active{background:#13233b;color:#fff}
+main{max-width:1160px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:6px 0 4px}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;line-height:1.15}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:18px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 14px;max-width:760px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--lime);border:1px solid rgba(163,230,53,.35);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 0 0 1px rgba(34,211,238,.03),0 10px 30px rgba(0,0,0,.25)}
+.caption{color:var(--muted);font-size:13px;margin:0 0 10px}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media (max-width:880px){.layout{grid-template-columns:1fr}}
+.controls{position:sticky;top:64px}
+@media (max-width:880px){.controls{position:static}}
+.tracks{display:grid;gap:8px;margin-bottom:14px}
+.tracks button{font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:#0a1424;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.tracks button small{display:block;color:var(--muted);font-size:12px}
+.tracks button.on{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 18px rgba(34,211,238,.18);background:#0c1d33}
+.ctl{margin:14px 0}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}
+.ctl .val{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:6px 0 0}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:#62789a}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.seg button{font:inherit;font-size:14px;cursor:pointer;color:var(--ink);background:#0a1424;border:1px solid var(--line);border-radius:8px;padding:7px 4px}
+.seg button.on{background:var(--cyan);color:#031018;border-color:var(--cyan);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}}
+.kpi{background:linear-gradient(180deg,#0e1b30,#0a1322);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+.kpi.k2::before{background:var(--lime)}.kpi.k3::before{background:var(--amber)}.kpi.k4::before{background:var(--violet)}
+.kpi .l{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.kpi .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.kpi .s{font-size:12px;color:var(--muted)}
+.neg{color:var(--rose)!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg.chart{width:100%;height:auto;display:block}
+.disclosure{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.08);border-left:4px solid var(--amber);border-radius:10px;padding:11px 14px;margin:0 0 14px;font-size:14px}
+.disclosure strong{color:var(--amber)}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tool{background:#0a1424;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.tool .badge{align-self:flex-start;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.04em;color:#031018;background:linear-gradient(90deg,var(--cyan),#67e8f9);border-radius:6px;padding:3px 9px}
+.tool .role{font-size:12px;color:var(--violet);text-transform:uppercase;letter-spacing:.08em}
+.tool .plan{font-size:14px}
+.tool .why{font-size:13px;color:var(--muted);flex:1}
+.btn{display:inline-block;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;border-radius:9px;padding:9px 14px;border:1px solid var(--cyan);color:var(--cyan);background:transparent;text-align:center}
+.btn:hover{background:rgba(34,211,238,.12)}
+.btn.primary{background:linear-gradient(90deg,var(--cyan),#67e8f9);color:#031018;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+ul.assume{color:var(--muted);font-size:13px;padding-left:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:12px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 12px;border-top:1px solid var(--line)}
+footer .az{color:var(--cyan);font-weight:700;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../index.html">AI Tools Suite <span>· StackYield</span></a>
+<a class="lnk" href="../index.html">Home</a>
+<a class="lnk" href="../voltcraft/">VoltCraft Lab</a>
+<a class="lnk" href="../adspark/">AdSpark Studio</a>
+<a class="lnk" href="../ghatscore/">GhatScore</a>
+<a class="lnk active" href="./">StackYield</a>
+</nav>
+<main>
+<div class="eyebrow">ArcZero · Revenue telemetry</div>
+<div class="status"><i></i>LIVE SIMULATION · RUNS IN YOUR BROWSER</div>
+<h1>StackYield — <em>Solopreneur Revenue &amp; Stack Simulator</em></h1>
+<p class="lead">Model how audience, conversion, pricing and software costs shape your take-home, and compare a lean matched tool stack against a bloated one. Every figure is an interactive scenario simulation, not a forecast or a promise of income.</p>
+
+<div class="layout">
+<section class="panel controls" aria-label="Scenario controls">
+<h2>Scenario controls</h2>
+<p class="caption">Pick a track, then tune the sliders. Results update live.</p>
+<div class="tracks" id="tracks" role="radiogroup" aria-label="Track">
+  <button type="button" data-track="products" class="on" role="radio" aria-checked="true">Digital Products &amp; Funnels<small>Courses, templates, ebooks sold through funnels</small></button>
+  <button type="button" data-track="newsletter" role="radio" aria-checked="false">Paid Newsletter<small>Sponsor slots priced by CPM, plus paid subs</small></button>
+  <button type="button" data-track="agency" role="radio" aria-checked="false">AI Workflow / Micro-Agency<small>Automation builds and retainers for clients</small></button>
+</div>
+
+<div class="ctl"><div class="top"><label for="aud">Monthly traffic / audience</label><span class="val" id="audV"></span></div>
+<input type="range" id="aud" min="500" max="50000" step="100" value="5000"><div class="ticks"><span>500</span><span>50,000</span></div></div>
+
+<div class="ctl"><div class="top"><label for="conv" id="convL">Conversion rate</label><span class="val" id="convV"></span></div>
+<input type="range" id="conv" min="1" max="5" step="0.1" value="2"><div class="ticks"><span>1.0%</span><span>5.0%</span></div></div>
+
+<div class="ctl"><div class="top"><label for="price" id="priceL">Offer price</label><span class="val" id="priceV"></span></div>
+<input type="range" id="price" min="9" max="299" step="1" value="49"><div class="ticks" id="priceT"><span>$9</span><span>$299</span></div></div>
+
+<div class="ctl"><div class="top"><span id="budgetL">Monthly SaaS budget cap</span><span class="val" id="budgetV"></span></div>
+<div class="seg" id="budget" role="radiogroup" aria-labelledby="budgetL">
+  <button type="button" data-b="0" role="radio" aria-checked="true" class="on">$0</button>
+  <button type="button" data-b="50" role="radio" aria-checked="false">$50</button>
+  <button type="button" data-b="150" role="radio" aria-checked="false">$150+</button>
+</div></div>
+
+<div class="ctl"><div class="top"><label for="hours">Weekly build hours</label><span class="val" id="hoursV"></span></div>
+<input type="range" id="hours" min="3" max="20" step="1" value="8"><div class="ticks"><span>3 hrs</span><span>20 hrs</span></div></div>
+</section>
+
+<section aria-label="Telemetry outputs">
+<div class="kpis">
+  <div class="kpi"><div class="l">Projected Monthly Net Profit</div><div class="v" id="kNet"></div><div class="s" id="kNetS">Lean stack, at full ramp</div></div>
+  <div class="kpi k2"><div class="l">Annual Fee &amp; SaaS Savings</div><div class="v" id="kSave"></div><div class="s">vs bloated stack, 12 months</div></div>
+  <div class="kpi k3"><div class="l" id="kBeL">Break-Even Customers</div><div class="v" id="kBe"></div><div class="s" id="kBeS">to cover lean SaaS per month</div></div>
+  <div class="kpi k4"><div class="l">Effective Margin %</div><div class="v" id="kMargin"></div><div class="s">lean net ÷ gross revenue</div></div>
+</div>
+
+<div class="panel">
+<h2>12-Month Net Profit &amp; Fee-Drag Chart</h2>
+<p class="caption">Cumulative projected net profit by month. The gap between the lines is the simulated fee and SaaS drag. Revenue ramps up over the first months based on weekly build hours.</p>
+<div class="legend"><span><i style="background:#22d3ee"></i>Lean Matched Stack</span><span><i style="background:#fb7185"></i>Bloated Stack ($150+/mo SaaS + 15–30% marketplace cuts)</span></div>
+<svg class="chart" id="chart" viewBox="0 0 720 340" role="img" aria-label="Cumulative 12-month net profit comparison chart"></svg>
+<div class="tablewrap"><table id="cmp"><thead><tr><th>Steady-state month</th><th class="num">Lean Matched Stack</th><th class="num">Bloated Stack</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+</div>
+
+<div class="panel" id="stackPanel">
+<h2>3-Tool Launch Stack Matcher</h2>
+<p class="caption" id="stackCap"></p>
+<div class="disclosure" role="note"><strong>Disclosure:</strong> Some tool links may be affiliate links at no extra cost to you. Pricing shown reflects Dec 2026 public plans; verify current pricing on each vendor's site.</div>
+<div class="stack" id="stack"></div>
+</div>
+
+<div class="panel">
+<h2>Instant 30-Day Launch Plan Export</h2>
+<p class="caption">Download a tailored 30-day plan built from your current track, slider settings and matched stack.</p>
+<div class="actions"><button type="button" class="btn primary" id="exportBtn">Download StackYield_30_Day_Plan.md</button><span class="note" id="exportNote"></span></div>
+<details>
+<summary>Simulation assumptions (please read)</summary>
+<ul class="assume">
+<li>All outputs are scenario simulations driven by your slider inputs and the fixed assumptions below. They are not predictions, financial advice, or guarantees.</li>
+<li>Paying customers per month = monthly traffic / audience × conversion rate.</li>
+<li>Digital Products &amp; Funnels and AI Workflow / Micro-Agency: gross revenue = customers × offer price.</li>
+<li>Paid Newsletter: gross revenue = sponsor revenue (audience ÷ 1,000 × sponsor CPM × 4 sends per month) + paid subscriptions (audience × conversion rate × an assumed $8/month subscription price).</li>
+<li>Ramp-up: revenue reaches full level over a number of months set by weekly build hours (about 6 months at 3 hrs/week, about 1 month at 20 hrs/week), rising linearly.</li>
+<li>Lean Matched Stack: payment processing assumed at 2.9% + $0.30 per transaction; no marketplace commission assumed.</li>
+<li>Bloated Stack: SaaS assumed at $180/month plus a 20% marketplace cut (midpoint of the 15–30% range) plus the same payment processing.</li>
+<li>Lean SaaS cost uses the public plan prices listed on each tool card, summed for the matched stack.</li>
+<li>Break-even customers = lean monthly SaaS ÷ net revenue per customer (rounded up). On the free $0 stack it is 0.</li>
+</ul>
+</details>
+</div>
+</main>
+<footer><span class="az">ARCZERO</span> · StackYield · part of the <a href="../index.html">AI Tools Suite</a><br>Interactive scenario simulations only. Nothing you enter is stored or sent anywhere.</footer>
+
+<script>
+// Swap in your affiliate referral URLs here (one line per tool).
+const AFFILIATE_LINKS = {
+  systeme: "https://systeme.io/",
+  beehiiv: "https://www.beehiiv.com/",
+  kit: "https://kit.com/",
+  make: "https://www.make.com/"
+};
+
+const TOOLS = {
+  systeme: { name: "Systeme.io", use: "Funnels, checkout &amp; digital products", plans: {
+      free: { label: "Free plan — $0/mo", cost: 0 }, mid: { label: "Startup — $17/mo", cost: 17 }, high: { label: "Webinar — $47/mo", cost: 47 } } },
+  beehiiv: { name: "beehiiv", use: "Newsletter publishing, ad network &amp; paid subscriptions", plans: {
+      free: { label: "Free plan — $0/mo", cost: 0 }, mid: { label: "Lite — $49/mo (yearly billing)", cost: 49 }, high: { label: "Pro — $95/mo (yearly billing)", cost: 95 } } },
+  kit: { name: "Kit", use: "Creator email &amp; automations", plans: {
+      free: { label: "Free Newsletter plan — $0/mo", cost: 0 }, mid: { label: "Free Newsletter plan — $0/mo", cost: 0 }, high: { label: "Creator — from $33/mo", cost: 33 } } },
+  make: { name: "Make.com", use: "Visual AI &amp; workflow automation", plans: {
+      free: { label: "Free plan — $0/mo", cost: 0 }, mid: { label: "Core — from $12/mo", cost: 12 }, high: { label: "Pro — from $21/mo", cost: 21 } } }
+};
+
+const TRACKS = {
+  products: { name: "Digital Products & Funnels", unit: "customers", priceLabel: "Offer price", tools: [
+      ["systeme", "Core", "Build the sales funnel, checkout and product delivery in one place."],
+      ["kit", "Email", "Capture leads and send automated follow-up sequences."],
+      ["make", "Automation", "Connect checkout, email and delivery steps without manual work."] ] },
+  newsletter: { name: "Paid Newsletter", unit: "paid subscribers", priceLabel: "Sponsor CPM", tools: [
+      ["beehiiv", "Core", "Publish the newsletter and monetize with ads and paid subscriptions."],
+      ["kit", "Email", "Run welcome sequences and segment engaged readers."],
+      ["make", "Automation", "Automate sponsor reporting, cross-posting and subscriber syncing."] ] },
+  agency: { name: "AI Workflow / Micro-Agency", unit: "clients", priceLabel: "Offer price (per client / month)", tools: [
+      ["make", "Core", "Build and run client automation workflows visually."],
+      ["systeme", "Sales", "Host your offer page, booking funnel and client checkout."],
+      ["kit", "Email", "Nurture inbound leads and onboard new clients."] ] }
+};
+
+const A = { procPct: 0.029, procFixed: 0.30, bloatSaas: 180, bloatCut: 0.20, sends: 4, paidSubPrice: 8 };
+const S = { track: "products", aud: 5000, conv: 2, price: 49, cpm: 35, budget: 0, hours: 8 };
+
+const $ = id => document.getElementById(id);
+const usd = n => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+const fmt = n => Math.round(n).toLocaleString("en-US");
+
+function tier() { return S.budget === 0 ? "free" : S.budget === 50 ? "mid" : "high"; }
+function matched() {
+  const t = tier();
+  const list = TRACKS[S.track].tools.map(([id, role, why]) => ({ id, role, why, ...TOOLS[id], plan: TOOLS[id].plans[t] }));
+  // Keep the matched stack within the chosen monthly SaaS budget cap by
+  // downgrading supporting tools (last first) to their free plans if needed.
+  const total = () => list.reduce((s, x) => s + x.plan.cost, 0);
+  for (let i = list.length - 1; i >= 0 && total() > S.budget; i--) list[i].plan = TOOLS[list[i].id].plans.free;
+  return list;
+}
+function priceVal() { return S.track === "newsletter" ? S.cpm : S.price; }
+
+function model() {
+  const stack = matched();
+  const leanSaas = stack.reduce((s, x) => s + x.plan.cost, 0);
+  const cust = S.aud * S.conv / 100;
+  let gross, txns, perUnitNet;
+  if (S.track === "newsletter") {
+    const sponsor = S.aud / 1000 * S.cpm * A.sends;
+    const subs = cust * A.paidSubPrice;
+    gross = sponsor + subs; txns = cust;
+    perUnitNet = A.paidSubPrice * (1 - A.procPct) - A.procFixed;
+  } else {
+    gross = cust * S.price; txns = cust;
+    perUnitNet = S.price * (1 - A.procPct) - A.procFixed;
+  }
+  const proc = gross * A.procPct + txns * A.procFixed;
+  const leanCost = proc + leanSaas;
+  const bloatCost = proc + gross * A.bloatCut + A.bloatSaas;
+  const leanNet = gross - leanCost;
+  const bloatNet = gross - bloatCost;
+  const rampMonths = Math.max(1, Math.round(7 - (S.hours - 3) * 5 / 17));
+  const lean = [], bloat = [];
+  let cl = 0, cb = 0;
+  for (let m = 1; m <= 12; m++) {
+    const r = Math.min(1, m / rampMonths);
+    cl += gross * r - proc * r - leanSaas;
+    cb += gross * r - (proc + gross * A.bloatCut) * r - A.bloatSaas;
+    lean.push(cl); bloat.push(cb);
+  }
+  const savings = lean[11] - bloat[11];
+  const be = leanSaas === 0 ? 0 : (perUnitNet > 0 ? Math.ceil(leanSaas / perUnitNet) : Infinity);
+  const margin = gross > 0 ? leanNet / gross * 100 : 0;
+  return { stack, leanSaas, cust, gross, proc, leanCost, bloatCost, leanNet, bloatNet, rampMonths, lean, bloat, savings, be, margin };
+}
+
+function drawChart(M) {
+  const W = 720, H = 340, L = 70, R = 16, T = 16, B = 40;
+  const all = M.lean.concat(M.bloat, [0]);
+  let max = Math.max(...all), min = Math.min(...all);
+  if (max === min) max = min + 1;
+  const pad = (max - min) * 0.08; max += pad; min -= pad;
+  const x = m => L + (m - 1) / 11 * (W - L - R);
+  const y = v => T + (max - v) / (max - min) * (H - T - B);
+  let s = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = min + (max - min) * i / 4, yy = y(v);
+    s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#1c2c47"/>';
+    s += '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" fill="#8aa0bd" font-size="11" text-anchor="end">' + usd(v) + '</text>';
+  }
+  if (min < 0 && max > 0) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#3b5278" stroke-dasharray="4 4"/>';
+  for (let m = 1; m <= 12; m++) s += '<text x="' + x(m) + '" y="' + (H - 16) + '" fill="#8aa0bd" font-size="11" text-anchor="middle">' + m + '</text>';
+  s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 2) + '" fill="#62789a" font-size="11" text-anchor="middle">Month</text>';
+  const path = arr => arr.map((v, i) => (i ? "L" : "M") + x(i + 1).toFixed(1) + " " + y(v).toFixed(1)).join(" ");
+  const area = path(M.lean) + " L" + x(12).toFixed(1) + " " + y(Math.max(min, 0)).toFixed(1) + " L" + x(1).toFixed(1) + " " + y(Math.max(min, 0)).toFixed(1) + " Z";
+  s += '<path d="' + area + '" fill="rgba(34,211,238,.08)"/>';
+  s += '<path d="' + path(M.bloat) + '" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="6 4"/>';
+  s += '<path d="' + path(M.lean) + '" fill="none" stroke="#22d3ee" stroke-width="3"/>';
+  M.lean.forEach((v, i) => { s += '<circle cx="' + x(i + 1) + '" cy="' + y(v) + '" r="3.5" fill="#05080f" stroke="#22d3ee" stroke-width="2"><title>Month ' + (i + 1) + ' · Lean: ' + usd(v) + '</title></circle>'; });
+  M.bloat.forEach((v, i) => { s += '<circle cx="' + x(i + 1) + '" cy="' + y(v) + '" r="3" fill="#05080f" stroke="#fb7185" stroke-width="2"><title>Month ' + (i + 1) + ' · Bloated: ' + usd(v) + '</title></circle>'; });
+  $("chart").innerHTML = s;
+}
+
+function renderStack(M) {
+  $("stackCap").textContent = "Matched for " + TRACKS[S.track].name + " with a " + (S.budget === 150 ? "$150+" : "$" + S.budget) + " monthly SaaS budget · lean SaaS total " + usd(M.leanSaas) + "/mo.";
+  $("stack").innerHTML = M.stack.map(t =>
+    '<div class="tool"><span class="badge">' + t.name + '</span><div class="role">' + t.role + '</div><div class="plan">' + t.plan.label + '</div><div class="why">' + t.why + '</div>' +
+    '<a class="btn" href="' + AFFILIATE_LINKS[t.id] + '" target="_blank" rel="noopener noreferrer nofollow">Launch Tool -&gt;</a></div>').join("");
+}
+
+function renderTable(M) {
+  const rows = [
+    ["Gross revenue", M.gross, M.gross],
+    ["Payment processing", M.proc, M.proc],
+    ["Marketplace cut", 0, M.gross * A.bloatCut],
+    ["SaaS cost", M.leanSaas, A.bloatSaas],
+    ["Net profit", M.leanNet, M.bloatNet]
+  ];
+  $("cmp").querySelector("tbody").innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td class="num">' + usd(r[1]) + '</td><td class="num">' + usd(r[2]) + '</td></tr>').join("");
+}
+
+function render() {
+  const nl = S.track === "newsletter";
+  $("audV").textContent = fmt(S.aud);
+  $("convV").textContent = S.conv.toFixed(1) + "%";
+  $("convL").textContent = nl ? "Paid-subscription conversion rate" : "Conversion rate";
+  $("hoursV").textContent = S.hours + " hrs";
+  $("budgetV").textContent = S.budget === 150 ? "$150+" : "$" + S.budget;
+  $("priceL").textContent = TRACKS[S.track].priceLabel;
+  const p = $("price");
+  if (nl) { p.min = 20; p.max = 60; p.step = 1; p.value = S.cpm; $("priceT").innerHTML = "<span>$20</span><span>$60</span>"; $("priceV").textContent = "$" + S.cpm + " CPM"; }
+  else { p.min = 9; p.max = 299; p.step = 1; p.value = S.price; $("priceT").innerHTML = "<span>$9</span><span>$299</span>"; $("priceV").textContent = "$" + S.price; }
+
+  const M = model();
+  $("kNet").textContent = usd(M.leanNet); $("kNet").classList.toggle("neg", M.leanNet < 0);
+  $("kSave").textContent = usd(M.savings); $("kSave").classList.toggle("neg", M.savings < 0);
+  $("kBeL").textContent = nl ? "Break-Even Paid Subscribers" : "Break-Even Customers";
+  $("kBe").textContent = M.be === Infinity ? "—" : fmt(M.be);
+  $("kMargin").textContent = M.margin.toFixed(1) + "%"; $("kMargin").classList.toggle("neg", M.margin < 0);
+  drawChart(M); renderStack(M); renderTable(M);
+  return M;
+}
+
+function planMarkdown(M) {
+  const T = TRACKS[S.track];
+  const nl = S.track === "newsletter";
+  const budget = S.budget === 150 ? "$150+" : "$" + S.budget;
+  const lines = [];
+  lines.push("# StackYield 30-Day Launch Plan", "", "Generated by StackYield (ArcZero). All figures are scenario simulations based on your inputs, not forecasts.", "");
+  lines.push("## Your scenario", "");
+  lines.push("- Track: " + T.name);
+  lines.push("- Monthly traffic / audience: " + fmt(S.aud));
+  lines.push("- " + (nl ? "Paid-subscription conversion rate" : "Conversion rate") + ": " + S.conv.toFixed(1) + "%");
+  lines.push("- " + T.priceLabel + ": $" + priceVal());
+  lines.push("- Monthly SaaS budget cap: " + budget);
+  lines.push("- Weekly build hours: " + S.hours + " hrs (about " + Math.round(S.hours * 30 / 7) + " hours across 30 days)");
+  lines.push("");
+  lines.push("## Simulated steady-state month (lean stack)", "");
+  lines.push("- Projected monthly net profit: " + usd(M.leanNet));
+  lines.push("- Gross revenue: " + usd(M.gross));
+  lines.push("- Lean SaaS cost: " + usd(M.leanSaas) + "/mo");
+  lines.push("- 12-month fee & SaaS savings vs bloated stack: " + usd(M.savings));
+  lines.push("- Break-even " + T.unit + ": " + (M.be === Infinity ? "n/a" : fmt(M.be)));
+  lines.push("- Effective margin: " + M.margin.toFixed(1) + "%");
+  lines.push("");
+  lines.push("## Matched launch stack", "");
+  M.stack.forEach(t => lines.push("- " + t.name + " (" + t.role + "): " + t.plan.label.replace(/&amp;/g, "&") + " — " + AFFILIATE_LINKS[t.id]));
+  lines.push("", "Disclosure: Some tool links may be affiliate links at no extra cost to you. Pricing shown reflects Dec 2026 public plans; verify current pricing on each vendor's site.", "");
+  const core = M.stack[0].name;
+  const weeks = {
+    products: [
+      ["Week 1 — Foundation (Days 1–7)", ["Choose one product idea and validate it with 5–10 conversations or a waitlist.", "Set up " + core + " and draft the sales page and checkout.", "Create the lead magnet and opt-in form."]],
+      ["Week 2 — Build (Days 8–14)", ["Finish the product and delivery flow.", "Write a 4–5 email welcome and launch sequence in " + M.stack[1].name + ".", "Connect purchase and delivery steps with " + M.stack[2].name + "."]],
+      ["Week 3 — Audience (Days 15–21)", ["Publish 3–5 pieces of content that point to the lead magnet.", "Test the full funnel end to end, including payment and delivery.", "Collect early feedback and fix friction."]],
+      ["Week 4 — Launch & measure (Days 22–30)", ["Open the cart to your list and audience.", "Track traffic, conversion rate and refunds daily.", "Compare actual results with this simulation and adjust price or offer."]]
+    ],
+    newsletter: [
+      ["Week 1 — Foundation (Days 1–7)", ["Define the niche, reader and publishing cadence.", "Set up " + core + " with a landing page and welcome email.", "Write the first two issues."]],
+      ["Week 2 — Build (Days 8–14)", ["Publish consistently and add a referral or share prompt.", "Set up the welcome sequence in " + M.stack[1].name + ".", "Draft a one-page sponsor media kit with audience stats."]],
+      ["Week 3 — Audience (Days 15–21)", ["Promote each issue on 2–3 channels.", "Enable paid subscriptions if it fits your readers.", "Reach out to 10 potential sponsors."]],
+      ["Week 4 — Monetize & measure (Days 22–30)", ["Automate sponsor reporting with " + M.stack[2].name + ".", "Track subscriber growth, open rate and paid conversions.", "Compare actual results with this simulation and adjust CPM or offer."]]
+    ],
+    agency: [
+      ["Week 1 — Foundation (Days 1–7)", ["Pick one niche and one repeatable automation problem.", "Build a demo workflow in " + core + ".", "Write a simple offer with scope, price and timeline."]],
+      ["Week 2 — Build (Days 8–14)", ["Publish the offer page and booking funnel in " + M.stack[1].name + ".", "Prepare a case-study style walkthrough of the demo.", "Set up lead nurture emails in " + M.stack[2].name + "."]],
+      ["Week 3 — Outreach (Days 15–21)", ["Contact 20–30 qualified prospects with a personalized note.", "Offer a short audit call.", "Refine the offer based on objections."]],
+      ["Week 4 — Close & deliver (Days 22–30)", ["Send proposals and close the first clients.", "Deliver, document and template the workflow.", "Compare actual results with this simulation and adjust pricing."]]
+    ]
+  };
+  weeks[S.track].forEach(([h, items]) => { lines.push("## " + h, ""); items.forEach(i => lines.push("- [ ] " + i)); lines.push(""); });
+  lines.push("---", "StackYield · ArcZero · Interactive scenario simulation.");
+  return lines.join("\n");
+}
+
+function downloadPlan() {
+  const M = model();
+  const blob = new Blob([planMarkdown(M)], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "StackYield_30_Day_Plan.md";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  $("exportNote").textContent = "Plan generated for " + TRACKS[S.track].name + ".";
+}
+
+$("tracks").addEventListener("click", e => {
+  const b = e.target.closest("button[data-track]"); if (!b) return;
+  S.track = b.dataset.track;
+  [...$("tracks").children].forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+  render();
+});
+$("budget").addEventListener("click", e => {
+  const b = e.target.closest("button[data-b]"); if (!b) return;
+  S.budget = Number(b.dataset.b);
+  [...$("budget").children].forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+  render();
+});
+$("aud").addEventListener("input", e => { S.aud = Number(e.target.value); render(); });
+$("conv").addEventListener("input", e => { S.conv = Number(e.target.value); render(); });
+$("hours").addEventListener("input", e => { S.hours = Number(e.target.value); render(); });
+$("price").addEventListener("input", e => { if (S.track === "newsletter") S.cpm = Number(e.target.value); else S.price = Number(e.target.value); render(); });
+$("exportBtn").addEventListener("click", downloadPlan);
+render();
+</script>
+</body>
+</html>
