@@ -59,7 +59,6 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
 <a class="lnk" href="../index.html">Home</a>
 <a class="lnk" href="../voltcraft/">VoltCraft Lab</a>
 <a class="lnk active" href="../adspark/">AdSpark Studio</a>
-<a class="lnk" href="../ghatscore/">GhatScore</a>
 </nav>
 <main>
 <h1>AdSpark Studio</h1>
@@ -77,7 +76,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
     <label class="f">Business category<select id="category"></select></label>
     <label class="f">Business or product name<input type="text" id="name" placeholder="e.g. Bean &amp; Bloom Cafe"></label>
     <label class="f">Offer or price<input type="text" id="offer" placeholder="e.g. Weekend brunch at ₹349"></label>
-    <label class="f">Location or city<input type="text" id="location" placeholder="e.g. Kozhikode"></label>
+    <label class="f">Location or city<input type="text" id="location" placeholder="e.g. your city"></label>
     <label class="f">Target buyer<input type="text" id="buyer" placeholder="e.g. young professionals"></label>
     <label class="f">Key selling points (comma-separated)<input type="text" id="points" placeholder="e.g. fresh bakes, garden seating"></label>
   </div>
@@ -135,19 +134,19 @@ var CATEGORIES = ["Real Estate", "Food & Beverage", "E-Commerce", "Local Service
 var TONES = ["Punchy", "Luxury", "Warm & Friendly", "Urgent"];
 var MARKETS = ["India", "Global"];
 var PRESETS = [
-  { label: "Hillside Land / Villa Listing", fields: { category: "Real Estate", name: "Greenridge Hillside Villa Plot", offer: "₹10 lakh for 15 cents", location: "Koodaranji, Kozhikode", buyer: "families planning a weekend home", points: "valley and hill views, gentle ridge with road access, clear title, 20 km from Areekode", tone: "Luxury", market: "India" } },
-  { label: "Artisan Cafe Weekend Offer", fields: { category: "Food & Beverage", name: "Bean & Bloom Cafe", offer: "Weekend brunch combo at ₹349", location: "Kozhikode", buyer: "students and young professionals", points: "single-origin filter coffee, fresh sourdough bakes, garden seating, live acoustic evenings", tone: "Warm & Friendly", market: "India" } },
+  { label: "Hillside Land / Villa Listing", fields: { category: "Real Estate", name: "Greenridge Hillside Villa Plot", offer: "₹10 lakh for 15 cents", location: "Green Valley", buyer: "families planning a weekend home", points: "valley and hill views, gentle ridge with road access, clear title, 20 km from the town centre", tone: "Luxury", market: "India" } },
+  { label: "Artisan Cafe Weekend Offer", fields: { category: "Food & Beverage", name: "Bean & Bloom Cafe", offer: "Weekend brunch combo at ₹349", location: "Riverside", buyer: "students and young professionals", points: "single-origin filter coffee, fresh sourdough bakes, garden seating, live acoustic evenings", tone: "Warm & Friendly", market: "India" } },
   { label: "D2C Skincare / Gadget Launch", fields: { category: "E-Commerce", name: "LumaGlow Vitamin C Serum", offer: "Launch price $24, free shipping", location: "United States", buyer: "skincare lovers aged 20 to 35", points: "brightens in 4 weeks, fragrance-free, dermatologist tested, recyclable glass bottle", tone: "Punchy", market: "Global" } },
-  { label: "Local Gym / Salon Promo", fields: { category: "Local Service", name: "IronPeak Fitness Studio", offer: "First month at ₹999", location: "Trivandrum", buyer: "busy office workers", points: "certified personal trainers, 5 AM to 11 PM hours, free trial session, group classes included", tone: "Urgent", market: "India" } }
+  { label: "Local Gym / Salon Promo", fields: { category: "Local Service", name: "IronPeak Fitness Studio", offer: "First month at ₹999", location: "City Centre", buyer: "busy office workers", points: "certified personal trainers, 5 AM to 11 PM hours, free trial session, group classes included", tone: "Urgent", market: "India" } }
 ];
 var CAT = {
   "Real Estate": { noun: "property", ctaButton: "Learn More", ctaLine: "Book a site visit this week", inquiry: "Reply SITE VISIT and we will share the location pin, photos and documents.", visual: "Slow drone rise over the land, then a pan across the view",
-    tagsIndia: ["#RealEstate", "#PropertyForSale", "#KeralaRealEstate", "#PlotsForSale", "#VillaPlots", "#LandInvestment"],
+    tagsIndia: ["#RealEstate", "#PropertyForSale", "#RealEstateIndia", "#PlotsForSale", "#VillaPlots", "#LandInvestment"],
     tagsGlobal: ["#RealEstate", "#HomesForSale", "#PropertyListing", "#DreamHome", "#LandForSale", "#HouseHunting"],
     windowsIndia: [["Saturday & Sunday", "10:00 AM – 12:30 PM IST"], ["Weekday evenings", "7:00 PM – 9:00 PM IST"]],
     windowsGlobal: [["Saturday & Sunday", "10:00 AM – 1:00 PM local time"], ["Weekday evenings", "6:00 PM – 8:30 PM local time"]] },
   "Food & Beverage": { noun: "cafe", ctaButton: "Order Now", ctaLine: "Drop by this weekend or order ahead", inquiry: "Reply MENU to get today's specials and reserve a table.", visual: "Close-up pour and steam, then a quick cut to the table spread",
-    tagsIndia: ["#Cafe", "#CoffeeLovers", "#WeekendBrunch", "#Foodie", "#CafeHopping", "#KeralaFood"],
+    tagsIndia: ["#Cafe", "#CoffeeLovers", "#WeekendBrunch", "#Foodie", "#CafeHopping", "#IndianFood"],
     tagsGlobal: ["#Cafe", "#CoffeeLovers", "#Brunch", "#Foodie", "#LocalEats", "#WeekendVibes"],
     windowsIndia: [["Friday to Sunday", "4:00 PM – 7:00 PM IST"], ["Weekday mornings", "8:00 AM – 10:00 AM IST"]],
     windowsGlobal: [["Friday to Sunday", "11:00 AM – 2:00 PM local time"], ["Weekday afternoons", "3:00 PM – 5:00 PM local time"]] },
