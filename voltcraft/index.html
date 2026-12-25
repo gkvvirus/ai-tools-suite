@@ -56,6 +56,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
 .prokit ul{margin:8px 0 14px;padding-left:20px}
 .prokit li{margin:6px 0}
 .prokit .btn.primary{display:inline-block;text-decoration:none}
+
+.stickycta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(15,28,43,.96);color:#fff;backdrop-filter:blur(6px);border-top:1px solid #1f3247;box-shadow:0 -6px 20px rgba(0,0,0,.18);padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap}
+.stickycta .msg{font-size:14px;line-height:1.35}
+.stickycta .go{background:#fbbf24;color:#1a1200;font-weight:700;font-size:14px;text-decoration:none;border-radius:9px;padding:8px 14px;white-space:nowrap}
+.stickycta .go:hover{background:#fcd34d}
+.stickycta .x{background:transparent;border:0;color:#cfd8e3;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}
+body.has-sticky{padding-bottom:84px}
+@media (max-width:560px){.stickycta{padding:9px 10px}.stickycta .msg{font-size:13px;flex:1 1 100%;text-align:center}body.has-sticky{padding-bottom:118px}}
 </style>
 </head>
 <body>
@@ -64,7 +72,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
 <a class="lnk active" href="../voltcraft/">VoltCraft Lab</a>
 <a class="lnk" href="../adspark/">AdSpark Studio</a>
 <a class="lnk" href="../ghatscore/">GhatScore</a>
-<a class="pro" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get Pro Kit — $19</a>
+<a class="pro" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get VoltCraft Pro Kit ($19)</a>
 </nav>
 <main>
 <h1>VoltCraft Lab</h1>
@@ -182,7 +190,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px}
     <li>3-page Physics &amp; Equation Reference PDF guide.</li>
     <li>Instant ZIP download via Gumroad.</li>
   </ul>
-  <p><a class="btn primary" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get Pro Kit — $19</a></p>
+  <p><a class="btn primary" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get VoltCraft Pro Kit ($19)</a></p>
 </section>
 <div class="callout"><strong>Scope.</strong> First-order textbook estimates for early sizing. Confirm device data, thermal limits and measurements before a design is released.</div>
 </main>
@@ -680,5 +688,11 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 if (typeof module !== "undefined" && module.exports) module.exports = { inverterCalc: inverterCalc, invFrom: invFrom, dcCalc: dcCalc, dcRippleRatio: dcRippleRatio, evCalc: evCalc, INV_PRESETS: INV_PRESETS, EV_PRESETS: EV_PRESETS, DC_DEFAULT: DC_DEFAULT, summaryText: summaryText, thermalBadge: thermalBadge };
 })();
 </script>
+<div class="stickycta" id="stickyCta" role="region" aria-label="VoltCraft Pro Kit">
+  <span class="msg">Want the offline Python calculators, formulas &amp; Pro worksheets?</span>
+  <a class="go" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get the VoltCraft Pro Kit ($19) →</a>
+  <button type="button" class="x" id="stickyClose" aria-label="Dismiss">×</button>
+</div>
+<script>(function(){var b=document.getElementById('stickyCta');document.body.classList.add('has-sticky');document.getElementById('stickyClose').addEventListener('click',function(){b.hidden=true;b.style.display='none';document.body.classList.remove('has-sticky');});})();</script>
 </body>
 </html>

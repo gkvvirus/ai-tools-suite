@@ -84,10 +84,17 @@ ul.assume{color:var(--muted);font-size:13px;padding-left:18px}
 .note{font-size:12px;color:var(--muted)}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 12px;border-top:1px solid var(--line)}
 footer .az{color:var(--cyan);font-weight:700;letter-spacing:.12em}
+
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.slot{border:1px dashed rgba(34,211,238,.45);border-radius:10px;padding:10px 12px;background:#0a1424;font-size:13px}
+.slot b{display:block;font-size:14px}
+.slot .st{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--amber);border:1px solid rgba(251,191,36,.5);border-radius:999px;padding:1px 8px}
+.slot code{font-size:12px;color:var(--muted)}
+.backlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 </style>
 </head>
 <body>
-<nav class="nav"><a class="brand" href="../index.html">AI Tools Suite <span>· StackYield</span></a>
+<nav class="nav"><a class="brand" href="../index.html">ArcZero Hub <span>· StackYield</span></a>
 <a class="lnk" href="../index.html">Home</a>
 <a class="lnk" href="../voltcraft/">VoltCraft Lab</a>
 <a class="lnk" href="../adspark/">AdSpark Studio</a>
@@ -151,8 +158,15 @@ footer .az{color:var(--cyan);font-weight:700;letter-spacing:.12em}
 <div class="panel" id="stackPanel">
 <h2>3-Tool Launch Stack Matcher</h2>
 <p class="caption" id="stackCap"></p>
-<div class="disclosure" role="note"><strong>Disclosure:</strong> Some tool links may be affiliate links at no extra cost to you. Pricing shown reflects Dec 2026 public plans; verify current pricing on each vendor's site.</div>
+<div class="disclosure" role="note" id="affiliate-disclosure"><strong>Disclosure:</strong> Some tool links on this page are affiliate links. If you sign up through them, ArcZero may earn a commission at no extra cost to you. Pricing shown reflects Dec 2026 public plans; verify current pricing on each vendor's site.</div>
 <div class="stack" id="stack"></div>
+<div class="slots" id="affiliateSlots" aria-label="Affiliate link slots">
+  <div class="slot" data-slot="systeme"><b>Systeme.io</b>Funnels, checkout &amp; digital products<br><span class="st">AFFILIATE SLOT · READY FOR LIVE URL</span></div>
+  <div class="slot" data-slot="make"><b>Make.com</b>Visual AI &amp; workflow automation<br><span class="st">AFFILIATE SLOT · READY FOR LIVE URL</span></div>
+  <div class="slot" data-slot="beehiiv"><b>beehiiv</b>Newsletter publishing &amp; paid subscriptions<br><span class="st">AFFILIATE SLOT · READY FOR LIVE URL</span></div>
+</div>
+<p class="note">Until live referral links are added, these buttons open each vendor's official homepage.</p>
+<div class="backlinks"><a class="btn" href="../index.html">← Back to ArcZero Hub</a><a class="btn primary" href="https://gkvortex.gumroad.com/l/vjorre" target="_blank" rel="noopener noreferrer">Get VoltCraft Pro Kit ($19) →</a></div>
 </div>
 
 <div class="panel">
@@ -175,10 +189,11 @@ footer .az{color:var(--cyan);font-weight:700;letter-spacing:.12em}
 </details>
 </div>
 </main>
-<footer><span class="az">ARCZERO</span> · StackYield · part of the <a href="../index.html">AI Tools Suite</a><br>Interactive scenario simulations only. Nothing you enter is stored or sent anywhere.</footer>
+<footer><span class="az">ARCZERO</span> · StackYield · part of the <a href="../index.html">ArcZero Hub</a><br>Interactive scenario simulations only. Nothing you enter is stored or sent anywhere.</footer>
 
 <script>
-// Swap in your affiliate referral URLs here (one line per tool).
+// Affiliate slots: replace each vendor homepage below with the live affiliate referral URL
+// (Systeme.io, Make.com, beehiiv) once approved. Keep rel="nofollow" on these links.
 const AFFILIATE_LINKS = {
   systeme: "https://systeme.io/",
   beehiiv: "https://www.beehiiv.com/",
